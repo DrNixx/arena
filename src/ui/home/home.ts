@@ -2,6 +2,7 @@ import h from 'mithril/hyperscript'
 import socket from '../../socket'
 import signals from '../../signals'
 import { safeStringToNum } from '../../utils'
+import i18n from '../../i18n'
 import * as helper from '../helper'
 import layout from '../layout'
 import { dropShadowHeader } from '../shared/common'
@@ -35,7 +36,7 @@ export default {
   view() {
     const header = dropShadowHeader(h('span.arena-brand', [
       h('span.arena-logo', { 'aria-hidden': 'true' }),
-      h('span.arena-brand-name', 'Chess-Online Arena'),
+      h('span.arena-brand-name', i18n('appTitle')),
     ]))
 
     return layout.free(

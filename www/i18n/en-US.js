@@ -1285,5 +1285,6 @@ export default {
   "playOnline": "Play online",
   "playOffline": "Play offline",
   "bgThemeSyncWithSystem": "Sync with System",
-  "solvePuzzle": "Solve a puzzle"
+  "solvePuzzle": "Solve a puzzle",
+  "appTitle": "Chess | Arena"
 }

@@ -24,7 +24,7 @@ export default function challengeView(ctrl: ChallengeCtrl) {
 
   const challenge = ctrl.challenge
 
-  const header = headerWidget('Chess-Online Arena')
+  const header = headerWidget(i18n('appTitle'))
 
   if (challenge) {
     board = viewOnlyBoardContent(

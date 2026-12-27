@@ -461,5 +461,6 @@ const untranslated: StringMap = {
   tournamentsLive: 'Live',
   tournamentsUpcoming: 'Upcoming',
   tournamentsCompleted: 'Completed',
-  back: 'Back'
+  back: 'Back',
+  appTitle: 'Chess | Arena'
 }

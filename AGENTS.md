@@ -327,6 +327,10 @@ YaGames.init() -> setSdk(ysdk) + setUnauthorizedHandler -> initNetwork -> settin
   кнопки наследуют UI-шрифт. Доступность: pinch-zoom разрешён, `<html lang>` обновляется при смене языка,
   добавлены focus-ring’и для `:focus-visible` и aria-подписи у ключевых иконок.
 * Новые файлы, которые нельзя потерять: `src/ui/shared/BottomNav.ts`, `www/images/arena-bishop.svg`.
+* Название в шапке главной и в шапке экрана вызова берётся из i18n-ключа `appTitle`:
+  `ru-RU` — «Шахматы | Арена», `en-GB`/`en-US` и fallback — `Chess | Arena`, `es-ES` — «Ajedrez | Arena».
+  Если меняете название карточки, обновляйте этот ключ, `translation/source/mobile-misc.yaml`,
+  `ru-RU`/`en-US`/`es-ES` и сгенерированные `www/i18n/*.js`.
 
 ## Соглашения
 

@@ -24,3 +24,4 @@ en-US:
   playOffline: "Play offline"
   bgThemeSyncWithSystem: "Sync with System" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
   solvePuzzle: "Solve a puzzle"
+  appTitle: "Chess | Arena"

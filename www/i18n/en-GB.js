@@ -1382,5 +1382,6 @@ export default {
   "tournamentsUpcoming": "Upcoming",
   "tournamentsCompleted": "Completed",
   "localEvalCaution": "Caution: intensive usage will drain battery.",
-  "incorrectThreefoldClaim": "Incorrect threefold repetition claim."
+  "incorrectThreefoldClaim": "Incorrect threefold repetition claim.",
+  "appTitle": "Chess | Arena"
 }

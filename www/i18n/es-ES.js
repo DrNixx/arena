@@ -1296,5 +1296,6 @@ export default {
   "tournamentsUpcoming": "Próximos",
   "tournamentsCompleted": "Finalizados",
   "localEvalCaution": "Precaución: el uso intensivo agotará la batería.",
-  "incorrectThreefoldClaim": "Reclamación incorrecta de triple repetición"
+  "incorrectThreefoldClaim": "Reclamación incorrecta de triple repetición",
+  "appTitle": "Ajedrez | Arena"
 }

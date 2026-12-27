@@ -1407,5 +1407,6 @@ export default {
   "winOr50MovesByPriorMistake": "Победа или 50 ходов после предыдущей ошибки",
   "lossOr50MovesByPriorMistake": "Поражение или 50 ходов после предыдущей ошибки",
   "localEvalCaution": "Внимание: интенсивное использование разряжает батарею.",
-  "incorrectThreefoldClaim": "Неверное заявление о троекратном повторении позиции"
+  "incorrectThreefoldClaim": "Неверное заявление о троекратном повторении позиции",
+  "appTitle": "Шахматы | Арена"
 }
