@@ -1002,5 +1002,6 @@ export default {
   "shareGameUrl": "o pana e nimi nasin musi",
   "playOnline": "o musi kepeken linja sona",
   "playOffline": "o musi kepeken linja sona ala",
-  "bgThemeSyncWithSystem": "o kama sama ilo"
+  "bgThemeSyncWithSystem": "o kama sama ilo",
+  "solvePuzzle": "o pini e musi lili"
 }

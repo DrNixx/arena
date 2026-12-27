@@ -121,5 +121,6 @@ export default {
   "noTeamFound": "Nula esquado trovita",
   "joinTeam": "Partoprenar esquado",
   "quitTeam": "Livar esquado",
-  "teamRecentMembers": "Recenta membri di esquado"
+  "teamRecentMembers": "Recenta membri di esquado",
+  "solvePuzzle": "Solvar enigmo"
 }

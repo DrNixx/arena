@@ -23,3 +23,4 @@ gl-ES:
   playOnline: "Xogar en liña"
   playOffline: "Xogar offline"
   bgThemeSyncWithSystem: "Sincronizar co sistema" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Resolver un crebacabezas"

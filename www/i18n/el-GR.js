@@ -1285,5 +1285,6 @@ export default {
   "shareGameUrl": "Κοινοποίηση URL παιχνιδιού",
   "playOnline": "Παίξτε σε διαδικτυακά",
   "playOffline": "Παίξτε χωρίς σύνδεση",
-  "bgThemeSyncWithSystem": "Συγχρονισμός με το σύστημα"
+  "bgThemeSyncWithSystem": "Συγχρονισμός με το σύστημα",
+  "solvePuzzle": "Λύστε ένα γρίφο"
 }

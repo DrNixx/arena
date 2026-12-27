@@ -23,3 +23,4 @@ eo-UY:
   playOnline: "Ludi enrete"
   playOffline: "Ludi eksterrete"
   bgThemeSyncWithSystem: "Uzi la sisteman temon" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Solvu enigmon"

@@ -23,3 +23,4 @@ nb-NO:
   playOnline: "Spill på nett"
   playOffline: "Spill uten nett"
   bgThemeSyncWithSystem: "Synkroniser med systemet" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Løs et puslespill"

@@ -1397,5 +1397,6 @@ export default {
   "shareGameUrl": "Udostępnij link do gry",
   "playOnline": "Graj online",
   "playOffline": "Graj offline",
-  "bgThemeSyncWithSystem": "Synchronizuj z systemem"
+  "bgThemeSyncWithSystem": "Synchronizuj z systemem",
+  "solvePuzzle": "Rozwiąż zadanie"
 }

@@ -23,3 +23,4 @@ hi-IN:
   playOnline: "ऑनलाइन खेलें"
   playOffline: "ऑफ़लाइन खेलें"
   bgThemeSyncWithSystem: "सिस्टम के साथ सिंक करें" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "एक पहेली सुलझाएँ"

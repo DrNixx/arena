@@ -1167,5 +1167,6 @@ export default {
   "shareGameUrl": "Ойын сілтемесін бөлісу",
   "playOnline": "Желіде ойнау",
   "playOffline": "Желіден тыс ойнау",
-  "bgThemeSyncWithSystem": "Құрылғы жүйесіне сәйкес"
+  "bgThemeSyncWithSystem": "Құрылғы жүйесіне сәйкес",
+  "solvePuzzle": "Басылмақты шешу"
 }

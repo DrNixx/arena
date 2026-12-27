@@ -980,5 +980,6 @@ export default {
   "shareGameUrl": "Jaga mängu URL",
   "playOnline": "Mängi võrgus",
   "playOffline": "Mängi võrguta",
-  "bgThemeSyncWithSystem": "Kasuta süsteemi valikut"
+  "bgThemeSyncWithSystem": "Kasuta süsteemi valikut",
+  "solvePuzzle": "Lahenda mõistatus"
 }

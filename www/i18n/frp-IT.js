@@ -55,5 +55,6 @@ export default {
   "nbPlayers:one": "%s joyor conectàs",
   "nbPlayers:other": "%s joyor conectàs",
   "nbGames:one": "Véyre totes les %s passes",
-  "nbGames:other": "Véyre totes les %s passes"
+  "nbGames:other": "Véyre totes les %s passes",
+  "solvePuzzle": "Rèsoudre un puzzle"
 }

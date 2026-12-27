@@ -764,5 +764,6 @@ export default {
   "talkToYourChessFriends": "Энэ нь шатрын өргийн талаар найзтайгаа ярихад хялбар болгодог.",
   "youCanAnalyseAGameMoreEffectively": "Та шатрын өргийг илүү үр дүнтэйгээр шинжэлж чадна.",
   "aSquareNameAppears": "Солбилцолын нэр гарч ирэхэд та тэр нүдийг түргэн олж дарах ёстой. Таньд нийт 30 секундын хугацаа байгаа!",
-  "startTraining": "Дасгалыг эхлүүлэх"
+  "startTraining": "Дасгалыг эхлүүлэх",
+  "solvePuzzle": "Оньсого таарах"
 }

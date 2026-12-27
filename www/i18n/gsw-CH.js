@@ -22,5 +22,6 @@ export default {
   "shareGameUrl": "Partiä-URL teilä",
   "playOnline": "Online schpille",
   "playOffline": "Offline schpille",
-  "bgThemeSyncWithSystem": "Mit em Syschtem synchronisiere"
+  "bgThemeSyncWithSystem": "Mit em Syschtem synchronisiere",
+  "solvePuzzle": "Taktikaufgabe lösen"
 }

@@ -7,6 +7,7 @@ import isFunction from 'lodash-es/isFunction'
 import signals from './signals'
 import { serializeQueryParameters } from './utils'
 import redraw from './utils/redraw'
+import { markGameReady } from './platform'
 
 interface Backbutton {
   (): void
@@ -53,6 +54,9 @@ export function onRouteMatch<T extends Object>(component: Mithril.Component, par
     signals.redraw.removeAll()
     throw e
   }
+  // Первый отрендеренный маршрут означает, что игрок уже видит интерфейс
+  // и может взаимодействовать с игрой — это и есть момент Game Ready.
+  markGameReady()
 }
 
 export function processWindowLocation(e?: PopStateEvent): void {

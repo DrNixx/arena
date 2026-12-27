@@ -1341,5 +1341,6 @@ export default {
   "shareGameUrl": "Dalīties ar spēles URL",
   "playOnline": "Spēlēt tiešsaistē",
   "playOffline": "Spēlēt bezsaistē",
-  "bgThemeSyncWithSystem": "Saskaņot ar sistēmu"
+  "bgThemeSyncWithSystem": "Saskaņot ar sistēmu",
+  "solvePuzzle": "Atrisiniet puzli"
 }

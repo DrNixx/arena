@@ -866,5 +866,6 @@ export default {
   "shareGameUrl": "खेळाची URL पाठवा",
   "playOnline": "ऑनलाइन खेळा",
   "playOffline": "ऑफलाईन खेळा",
-  "bgThemeSyncWithSystem": "सर्व्हर समक्रमित"
+  "bgThemeSyncWithSystem": "सर्व्हर समक्रमित",
+  "solvePuzzle": "कोडे सोडवा"
 }

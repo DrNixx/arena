@@ -1051,5 +1051,6 @@ export default {
   "shareGameUrl": "Deil talv-URL",
   "playOnline": "Spæl online",
   "playOffline": "Spæl offline",
-  "bgThemeSyncWithSystem": "Samstil við stýriskipanini"
+  "bgThemeSyncWithSystem": "Samstil við stýriskipanini",
+  "solvePuzzle": "Leys eina gátu"
 }

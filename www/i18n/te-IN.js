@@ -347,5 +347,6 @@ export default {
   "shareGameUrl": "గేమ్ యుఆర్ఎల్ పంచుకోండి",
   "playOnline": "ఆన్ లైన్ లో ప్లే చేయండి",
   "playOffline": "ఆఫ్ లైన్ ప్లే చేయండి",
-  "bgThemeSyncWithSystem": "సర్వర్‌తో సమకాలికరించండి"
+  "bgThemeSyncWithSystem": "సర్వర్‌తో సమకాలికరించండి",
+  "solvePuzzle": "పజిల్ పరిష్కరించండి"
 }

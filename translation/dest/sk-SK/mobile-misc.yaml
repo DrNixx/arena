@@ -21,3 +21,4 @@ sk-SK:
   playOnline: "Hrať online"
   playOffline: "Hrať offline"
   bgThemeSyncWithSystem: "Synchronizovať so systémom" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Vyriešte úlohu"

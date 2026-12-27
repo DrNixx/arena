@@ -50,5 +50,6 @@ export default {
   "cloudAnalysis": "अभ्र-विश्लेषणम्",
   "goDeeper": "संनततरम् गतम्",
   "showThreat": "तर्जनम् दर्शय",
-  "inLocalBrowser": "स्थानीय-जालगवेषके"
+  "inLocalBrowser": "स्थानीय-जालगवेषके",
+  "solvePuzzle": "एकं पहेलीं प्रणयतु"
 }

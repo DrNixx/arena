@@ -48,7 +48,12 @@ export default {
     } else {
       const fen = attrs.fen || emptyFen
       const color = playerFromFen(fen)
-      header = renderHeader(i18n('computer'))
+      header = renderHeader(
+        h('div.main_header_title.withSub', [
+          h('h1', i18n('computer')),
+          h('h2.header-subTitle', i18n('loadingEngine')),
+        ])
+      )
       content = viewOnlyBoardContent(fen, color, undefined)
     }
 

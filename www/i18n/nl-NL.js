@@ -1285,5 +1285,6 @@ export default {
   "shareGameUrl": "Partij URL delen",
   "playOnline": "Online spelen",
   "playOffline": "Offline spelen",
-  "bgThemeSyncWithSystem": "Synchroniseren met systeem"
+  "bgThemeSyncWithSystem": "Synchroniseren met systeem",
+  "solvePuzzle": "Los een puzzel op"
 }

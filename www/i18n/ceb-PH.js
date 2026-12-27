@@ -139,5 +139,6 @@ export default {
   "talkToYourChessFriends": "Mas dali kining makig-istorya sa imong mga higala sa chess, tungod kay pareho nimo ang pagsabot sa 'sinultian nga chess'.",
   "youCanAnalyseAGameMoreEffectively": "Mahimo nimo nga ma-analisar ang usa ka dula nga mas epektibo kung dali ka makaila sa mga koordinar.",
   "aSquareNameAppears": "Ang usa ka koordinasyon makita sa pisara ug kinahanglan nimo nga i-klik ang katugbang nga square. Adunay ka 30 segundo aron husto nga mapa ang daghang mga square kutob sa mahimo!",
-  "startTraining": "pagsugod sa pagbansay"
+  "startTraining": "pagsugod sa pagbansay",
+  "solvePuzzle": "Pagsulbad og puzzle"
 }

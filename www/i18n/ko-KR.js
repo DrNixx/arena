@@ -1189,5 +1189,6 @@ export default {
   "shareGameUrl": "게임 URL 공유",
   "playOnline": "온라인 플레이",
   "playOffline": "오프라인 플레이",
-  "bgThemeSyncWithSystem": "기기와 동기화"
+  "bgThemeSyncWithSystem": "기기와 동기화",
+  "solvePuzzle": "퍼즐 풀기"
 }

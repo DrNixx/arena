@@ -1001,5 +1001,6 @@ export default {
   "sharePgn": "PGN പങ്കുവെക്കുക",
   "shareGameUrl": "കളിയുടെ URL പങ്കു വെക്കൂ",
   "playOnline": "ഓൺലൈൻ കളി",
-  "playOffline": "ഓഫ്‌ലൈൻ കളി"
+  "playOffline": "ഓഫ്‌ലൈൻ കളി",
+  "solvePuzzle": "ഒരു പസിൽ പരിഹരിക്കുക"
 }

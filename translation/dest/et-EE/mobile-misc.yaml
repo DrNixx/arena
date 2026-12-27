@@ -23,3 +23,4 @@ et-EE:
   playOnline: "Mängi võrgus"
   playOffline: "Mängi võrguta"
   bgThemeSyncWithSystem: "Kasuta süsteemi valikut" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Lahenda mõistatus"

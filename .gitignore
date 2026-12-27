@@ -6,6 +6,8 @@ npm-debug.log
 
 /appconfig.*.json
 !/appconfig.dev.json
+!/appconfig.local.json
+!/appconfig.yandex.json
 
 /app.js.map
 /*.mobileprovision

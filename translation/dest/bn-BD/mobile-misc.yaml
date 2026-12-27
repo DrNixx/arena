@@ -23,3 +23,4 @@ bn-BD:
   playOnline: "অনলাইনে খেলুন"
   playOffline: "অফলাইনে খেলুন"
   bgThemeSyncWithSystem: "সিস্টেম অনুযায়ী" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "একটি ধাঁধা সমাধান করুন"

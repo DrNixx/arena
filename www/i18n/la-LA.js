@@ -697,5 +697,6 @@ export default {
   "shareGameUrl": "Praebe URL ludi",
   "playOnline": "Ludere conexus",
   "playOffline": "Ludere extra",
-  "bgThemeSyncWithSystem": "Simul systema"
+  "bgThemeSyncWithSystem": "Simul systema",
+  "solvePuzzle": "Solve aenigma"
 }

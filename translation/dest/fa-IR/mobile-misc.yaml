@@ -23,3 +23,4 @@ fa-IR:
   playOnline: "بازی انلاین"
   playOffline: "بازی افلاین"
   bgThemeSyncWithSystem: "هماهنگ با تم دستگاه" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "حل یک پازل"

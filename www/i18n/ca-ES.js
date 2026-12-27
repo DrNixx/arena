@@ -1232,5 +1232,6 @@ export default {
   "shareGameUrl": "Comparteix l'enllaç a la partida",
   "playOnline": "Juga online",
   "playOffline": "Juga sense connexió",
-  "bgThemeSyncWithSystem": "Sincronitzar amb el sistema"
+  "bgThemeSyncWithSystem": "Sincronitzar amb el sistema",
+  "solvePuzzle": "Resol un trencaclosques"
 }

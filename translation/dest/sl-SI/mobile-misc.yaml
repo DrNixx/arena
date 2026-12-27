@@ -23,3 +23,4 @@ sl-SI:
   playOnline: "Igraj online"
   playOffline: "Igraj offline"
   bgThemeSyncWithSystem: "Sinhroniziraj s sistemom" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Rešite problem"

@@ -23,3 +23,4 @@ hy-AM:
   playOnline: "Խաղալ առցանց"
   playOffline: "Խաղալ օֆլայն"
   bgThemeSyncWithSystem: "Սինքրոնացնել համակարգի հետ" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Լուծեք հանելուկ"

@@ -472,5 +472,6 @@ export default {
   "notesSynchronizationHasFailed": "லிச்சஸுடன் குறிப்புகள் ஒத்திசைவு தோல்வியடைந்தது, தயவுசெய்து பின்னர் மீண்டும் முயற்சிக்கவும்.",
   "vibrateOnGameEvents": "விளையாட்டு நிகழ்வுகளில் அதிர்வுறும்",
   "offline": "ஆஃப்லைன்",
-  "otbUseSymmetricPieces": "சமச்சீர் துண்டுகளைப் பயன்படுத்தவும்"
+  "otbUseSymmetricPieces": "சமச்சீர் துண்டுகளைப் பயன்படுத்தவும்",
+  "solvePuzzle": "ஒரு புதிரைத் தீர்க்கவும்"
 }

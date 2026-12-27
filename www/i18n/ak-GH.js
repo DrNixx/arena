@@ -1,4 +1,5 @@
 export default {
   "playWithAFriend": "Hello",
-  "playWithTheMachine": "Ok"
+  "playWithTheMachine": "Ok",
+  "solvePuzzle": "Siesie atwerԑ yi ano"
 }

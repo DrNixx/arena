@@ -1239,5 +1239,6 @@ export default {
   "shareGameUrl": "Сподели URL на партията",
   "playOnline": "Играй онлайн",
   "playOffline": "Играй офлайн",
-  "bgThemeSyncWithSystem": "Синхронизиране със системата"
+  "bgThemeSyncWithSystem": "Синхронизиране със системата",
+  "solvePuzzle": "Решете пъзел"
 }

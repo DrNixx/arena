@@ -1081,5 +1081,6 @@ export default {
   "shareGameUrl": "Disdoni URL de la ludo",
   "playOnline": "Ludi enrete",
   "playOffline": "Ludi eksterrete",
-  "bgThemeSyncWithSystem": "Uzi la sisteman temon"
+  "bgThemeSyncWithSystem": "Uzi la sisteman temon",
+  "solvePuzzle": "Solvu enigmon"
 }

@@ -1174,5 +1174,6 @@ export default {
   "shareGameUrl": "खेल के URL को साझा करें",
   "playOnline": "ऑनलाइन खेलें",
   "playOffline": "ऑफ़लाइन खेलें",
-  "bgThemeSyncWithSystem": "सिस्टम के साथ सिंक करें"
+  "bgThemeSyncWithSystem": "सिस्टम के साथ सिंक करें",
+  "solvePuzzle": "एक पहेली सुलझाएँ"
 }

@@ -907,5 +907,6 @@ export default {
   "unsupportedVariant": "Variante %s non es supportate in iste version",
   "notesSynchronizationHasFailed": "Synchronisation de notas con Lichess ha fallite, per favor tenta novemente plus tarde.",
   "vibrateOnGameEvents": "Vibrar in eventos de un partita",
-  "offline": "Disconnectite"
+  "offline": "Disconnectite",
+  "solvePuzzle": "Resolver un enigma"
 }

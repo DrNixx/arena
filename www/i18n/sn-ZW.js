@@ -96,5 +96,6 @@ export default {
   "nbGames:one": "%s mutambo",
   "nbGames:other": "%s vatambo",
   "nbBookmarks:one": "%s bookmark",
-  "nbBookmarks:other": "%s bookmarks"
+  "nbBookmarks:other": "%s bookmarks",
+  "solvePuzzle": "Gadzirisa dambudziko"
 }

@@ -23,3 +23,4 @@ bs-BA:
   playOnline: "Igraj na mreži"
   playOffline: "Igraj bez mreže"
   bgThemeSyncWithSystem: "Sinhronizirati sa sistemom" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Riješite slagalicu"

@@ -1341,5 +1341,6 @@ export default {
   "shareGameUrl": "Distribuie URL-ul jocului",
   "playOnline": "Joacă online",
   "playOffline": "Joacă offline",
-  "bgThemeSyncWithSystem": "Sincronizare cu sistemul"
+  "bgThemeSyncWithSystem": "Sincronizare cu sistemul",
+  "solvePuzzle": "Rezolvați o problemă"
 }

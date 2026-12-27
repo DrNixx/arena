@@ -1372,5 +1372,15 @@ export default {
   "shareGameUrl": "Share game URL",
   "playOnline": "Play online",
   "playOffline": "Play offline",
-  "bgThemeSyncWithSystem": "Sync with system"
+  "bgThemeSyncWithSystem": "Sync with system",
+  "solvePuzzle": "Solve a puzzle",
+  "noCorrespondenceGames": "No open correspondence games",
+  "noLiveGames": "No live games right now",
+  "playNow": "Play now",
+  "me": "Me",
+  "tournamentsLive": "Live",
+  "tournamentsUpcoming": "Upcoming",
+  "tournamentsCompleted": "Completed",
+  "localEvalCaution": "Caution: intensive usage will drain battery.",
+  "incorrectThreefoldClaim": "Incorrect threefold repetition claim."
 }

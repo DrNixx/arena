@@ -1393,5 +1393,6 @@ export default {
   "shareGameUrl": "Падзяліцца спасылкай на гульню",
   "playOnline": "Гуляць анлайн",
   "playOffline": "Гуляць афлайн",
-  "bgThemeSyncWithSystem": "Сінхранізацыя з сістэмай"
+  "bgThemeSyncWithSystem": "Сінхранізацыя з сістэмай",
+  "solvePuzzle": "Рашыце галаваломку"
 }

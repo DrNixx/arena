@@ -981,5 +981,6 @@ export default {
   "shareGameUrl": "Уен URL бүлешү",
   "playOnline": "Челтәрдә уйнау",
   "playOffline": "Челтәрсез уйнау",
-  "bgThemeSyncWithSystem": "Система белән синхронлаштырырга"
+  "bgThemeSyncWithSystem": "Система белән синхронлаштырырга",
+  "solvePuzzle": "Башваткычны чишү"
 }

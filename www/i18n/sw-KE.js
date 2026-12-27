@@ -102,5 +102,6 @@ export default {
   "shareGameUrl": "Shiriki URL ya mchezo",
   "playOnline": "Cheza mtandaoni",
   "playOffline": "Cheza nje ya mtandaoni",
-  "bgThemeSyncWithSystem": "Sawazisha kwa seva"
+  "bgThemeSyncWithSystem": "Sawazisha kwa seva",
+  "solvePuzzle": "Tatua fumbo"
 }

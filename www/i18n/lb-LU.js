@@ -1254,5 +1254,6 @@ export default {
   "sharePgn": "PGN deelen",
   "shareGameUrl": "URL vun der Partie deelen",
   "playOnline": "Online spillen",
-  "playOffline": "Offline spillen"
+  "playOffline": "Offline spillen",
+  "solvePuzzle": "Léist e Puzzle"
 }

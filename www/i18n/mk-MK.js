@@ -911,5 +911,6 @@ export default {
   "unsupportedVariant": "Варијацијата %s не е поддржана во оваа верзија",
   "notesSynchronizationHasFailed": "Синхронизаијата на белешки со Lichess беше неуспешна, Ве молиме пробајте повторно подоцна.",
   "vibrateOnGameEvents": "Вибрации при настани во играта",
-  "offline": "Офлајн"
+  "offline": "Офлајн",
+  "solvePuzzle": "Решете сложувалка"
 }

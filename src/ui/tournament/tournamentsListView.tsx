@@ -10,14 +10,6 @@ import TabView from '../shared/TabView'
 import newTournamentForm from './newTournamentForm'
 import TournamentsListCtrl from './TournamentsListCtrl'
 
-const TABS = [{
-    label: 'In Progress'
-}, {
-    label: 'Upcoming'
-}, {
-    label: 'Completed'
-}]
-
 function onTournamentTap(e: Event) {
   const el = helper.getLI(e)
   const ds = el?.dataset as DOMStringMap
@@ -30,6 +22,12 @@ function onTournamentTap(e: Event) {
 export function renderTournamentsList(ctrl: TournamentsListCtrl) {
   if (!ctrl.tournaments) return null
 
+  const tabs = [
+    { label: i18n('tournamentsLive') },
+    { label: i18n('tournamentsUpcoming') },
+    { label: i18n('tournamentsCompleted') },
+  ]
+
   const tabsContent = [
     { id: 'started', f: () => ctrl.tournaments ? renderTournamentList(ctrl.tournaments['started']) : null },
     { id: 'created', f: () => ctrl.tournaments ? renderTournamentList(ctrl.tournaments['created']) : null },
@@ -39,7 +37,7 @@ export function renderTournamentsList(ctrl: TournamentsListCtrl) {
   return [
     h('div.tabs-nav-header.subHeader',
       h(TabNavigation, {
-          buttons: TABS,
+          buttons: tabs,
           selectedIndex: ctrl.currentTab,
           onTabChange: ctrl.onTabChange
       }),

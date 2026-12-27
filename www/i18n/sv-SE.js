@@ -1206,5 +1206,6 @@ export default {
   "shareGameUrl": "Dela parti-URL",
   "playOnline": "Spela online",
   "playOffline": "Spela offline",
-  "bgThemeSyncWithSystem": "Synkronisera med systemet"
+  "bgThemeSyncWithSystem": "Synkronisera med systemet",
+  "solvePuzzle": "Lös ett problem"
 }

@@ -244,5 +244,6 @@ export default {
   "coordinates": "Tisidag",
   "coordinateTraining": "Kemmel asileɣ",
   "averageScoreAsWhiteX": "Agemmuḍ alemmas d amellal:%s",
-  "averageScoreAsBlackX": "Agemmuḍ alemmas d aberkan:%s"
+  "averageScoreAsBlackX": "Agemmuḍ alemmas d aberkan:%s",
+  "solvePuzzle": "Sefrek tewwurt"
 }

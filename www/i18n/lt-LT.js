@@ -1397,5 +1397,6 @@ export default {
   "shareGameUrl": "Pasidalinti žaidimo adresu",
   "playOnline": "Žaisti tinkle",
   "playOffline": "Žaisti atsijungus",
-  "bgThemeSyncWithSystem": "Sinchronizuoti su sistema"
+  "bgThemeSyncWithSystem": "Sinchronizuoti su sistema",
+  "solvePuzzle": "Išspręskite galvosūkį"
 }

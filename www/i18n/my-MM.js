@@ -189,5 +189,6 @@ export default {
   "gameInformation": "ကစားပွဲ ဆိုင်ရာ အချက်အလက်များ",
   "home": "ပင္မစာမ်က္ႏွာ",
   "lastScore": "ရမှတ် နောက်ဆုံး အခြေအနေ - %s",
-  "playerisInvitingYou": "%s သည် သင့်အား ဖိတ်ခေါ်နေသည်"
+  "playerisInvitingYou": "%s သည် သင့်အား ဖိတ်ခေါ်နေသည်",
+  "solvePuzzle": "ပဟေဠိတစ်ခုကို ဖြေပါ"
 }

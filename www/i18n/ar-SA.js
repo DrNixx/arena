@@ -1509,5 +1509,6 @@ export default {
   "shareGameUrl": "شارك رابط المباراة",
   "playOnline": "العب على الإنترنت",
   "playOffline": "العب دون اتصال",
-  "bgThemeSyncWithSystem": "المزامنة مع الخادم"
+  "bgThemeSyncWithSystem": "المزامنة مع الخادم",
+  "solvePuzzle": "حل لغزًا"
 }

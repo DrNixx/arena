@@ -1,0 +1,6 @@
+{
+  "apiEndPoint": "https://live.chess-online.com",
+  "socketEndPoint": "wss://live.chess-online.com",
+  "sdkUrl": "/sdk.js",
+  "providerName": "yandex-game"
+}

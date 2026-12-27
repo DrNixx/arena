@@ -1162,5 +1162,6 @@ export default {
   "sharePgn": "PGN Paylaş",
   "shareGameUrl": "Oyun URL-sini paylaş",
   "playOnline": "Onlayn oyna",
-  "playOffline": "Oflayn oyna"
+  "playOffline": "Oflayn oyna",
+  "solvePuzzle": "Pazlı həll edin"
 }

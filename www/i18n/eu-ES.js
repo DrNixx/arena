@@ -1285,5 +1285,6 @@ export default {
   "shareGameUrl": "Partekatu partidaren helbidea",
   "playOnline": "Jokatu online",
   "playOffline": "Jokatu offline",
-  "bgThemeSyncWithSystem": "Zerbitzariarekin sinkronizatu"
+  "bgThemeSyncWithSystem": "Zerbitzariarekin sinkronizatu",
+  "solvePuzzle": "Ebatzi puzzle bat"
 }

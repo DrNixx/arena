@@ -52,5 +52,6 @@ export default {
   "teams": "Egbe",
   "allTeams": "Gbogbo egbe",
   "newTeam": "Titun egbe",
-  "myTeams": "Mi egbe"
+  "myTeams": "Mi egbe",
+  "solvePuzzle": "Yan ọ̀rọ̀ ìdáhùn"
 }

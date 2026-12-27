@@ -436,5 +436,6 @@ export default {
   "coordinates": "Координатсем",
   "coordinateTraining": "Координатӑ хӑнӑхтарӑвӗ",
   "knowingTheChessBoard": "Шахмат хӑминчи координатӑсене пӗлни питӗ пӗлтерӗшлӗ меслет:",
-  "startTraining": "Хӑнӑхтару пуҫла"
+  "startTraining": "Хӑнӑхтару пуҫла",
+  "solvePuzzle": "Пӗр-пӗр пазл шутла"
 }

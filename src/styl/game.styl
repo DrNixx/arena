@@ -40,7 +40,7 @@
     width 100%
     background: rgba(#b3b3b3, 0.8)
     > strong
-      font-family 'Roboto'
+      font-family var(--font-numeric)
     &.emerg
       background: rgba(#dc322f, 0.8)
 
@@ -227,7 +227,8 @@
   display flex
   align-items baseline
   transform translateZ(0)
-  font-family 'Roboto'
+  font-family var(--font-numeric)
+  font-variant-numeric tabular-nums
   text-align right
   fluid-type(32px, 48px)
   padding 1vmax 2vmin

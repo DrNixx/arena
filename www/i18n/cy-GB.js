@@ -859,5 +859,6 @@ export default {
   "sharePgn": "Rhannu PGN",
   "shareGameUrl": "Rhannu URL gêm",
   "playOnline": "Chwarae ar-lein",
-  "playOffline": "Chwarae all-lein"
+  "playOffline": "Chwarae all-lein",
+  "solvePuzzle": "Datrys pos"
 }

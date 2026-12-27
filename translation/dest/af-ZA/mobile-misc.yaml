@@ -23,3 +23,4 @@ af-ZA:
   playOnline: "Speel aanlyn"
   playOffline: "Speel vanlyn"
   bgThemeSyncWithSystem: "Sinchroniseer met stelsel" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Los 'n legkaart op"

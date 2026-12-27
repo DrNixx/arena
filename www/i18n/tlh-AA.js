@@ -75,5 +75,6 @@ export default {
   "shareGameUrl": "Quj url lIn",
   "playOnline": "lIntaHvIS Quj",
   "playOffline": "lInHa'taHvIS Quj",
-  "bgThemeSyncWithSystem": "pat meymoH"
+  "bgThemeSyncWithSystem": "pat meymoH",
+  "solvePuzzle": "ngajrun yIDapan"
 }

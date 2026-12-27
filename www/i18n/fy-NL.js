@@ -455,5 +455,6 @@ export default {
   "newTeam": "Nij team",
   "noTeamFound": "Gjin team fûn",
   "joinTeam": "Mei team meidwaan",
-  "quitTeam": "Team ferlette"
+  "quitTeam": "Team ferlette",
+  "solvePuzzle": "In puzel oplosse"
 }

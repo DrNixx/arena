@@ -23,3 +23,4 @@ de-DE:
   playOnline: "Spiele online"
   playOffline: "Spiele offline"
   bgThemeSyncWithSystem: "Automatisch" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Taktikaufgabe lösen"

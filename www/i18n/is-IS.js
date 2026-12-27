@@ -802,5 +802,6 @@ export default {
   "averageScoreAsWhiteX": "Meðalskor sem hvítur: %s",
   "averageScoreAsBlackX": "Meðalskor sem svartur: %s",
   "knowingTheChessBoard": "Að þekkja hnit borðsins er mikilvægur hæfileiki í skák:",
-  "mostChessCourses": "Flest skáknámskeið og æfingar gjörnýta sama ritháttinn."
+  "mostChessCourses": "Flest skáknámskeið og æfingar gjörnýta sama ritháttinn.",
+  "solvePuzzle": "Leystu þraut"
 }

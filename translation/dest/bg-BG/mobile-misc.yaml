@@ -23,3 +23,4 @@ bg-BG:
   playOnline: "Играй онлайн"
   playOffline: "Играй офлайн"
   bgThemeSyncWithSystem: "Синхронизиране със системата" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Решете пъзел"

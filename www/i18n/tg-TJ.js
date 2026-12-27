@@ -36,5 +36,6 @@ export default {
   "whiteResigned": "Сафедҳо таслим кардан",
   "blackResigned": "Сиеҳҳо таслим кардан",
   "whiteLeftTheGame": "Сафедҳо аз бози баромадан",
-  "blackLeftTheGame": "Сиеҳҳо аз бози баромадан"
+  "blackLeftTheGame": "Сиеҳҳо аз бози баромадан",
+  "solvePuzzle": "Ҳалли муаммо"
 }

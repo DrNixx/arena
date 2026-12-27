@@ -922,5 +922,6 @@ export default {
   "noDrafts": "Walang mga draft na ipapakita.",
   "latestBlogPosts": "Pinakabagong mga post sa blog",
   "publishedNbBlogPosts:one": "Nag-publish ng isang post sa blog",
-  "publishedNbBlogPosts:other": "Nai-publish %s na mga post sa blog"
+  "publishedNbBlogPosts:other": "Nai-publish %s na mga post sa blog",
+  "solvePuzzle": "Lutasin ang isang puzzle"
 }

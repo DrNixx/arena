@@ -6,18 +6,20 @@ import { gameIcon, hasNetwork } from '../../utils'
 import i18n, { plural, formatNumber, distanceToNowStrict } from '../../i18n'
 import session from '../../session'
 import settings from '../../settings'
-import { PongMessage, CorrespondenceSeek } from '../../lichess/interfaces'
+import * as xhr from '../../xhr'
+import redraw from '../../utils/redraw'
+import { PongMessage, CorrespondenceSeek, Pool } from '../../lichess/interfaces'
 import spinner from '../../spinner'
 import * as helper from '../helper'
 import { renderTimelineEntry, timelineOnTap } from '../timeline'
 import signals from '../../signals'
 import MiniBoard from '../shared/miniBoard'
-import TabNavigation from '../shared/TabNavigation'
 import TabView from '../shared/TabView'
-import newGameForm, { renderQuickSetup } from '../newGameForm'
+import newGameForm from '../newGameForm'
 import challengeForm from '../challengeForm'
 import playMachineForm from '../playMachineForm'
 import { renderTournamentList } from '../tournament/tournamentsListView'
+import lobby from '../lobby'
 
 import HomeCtrl from './HomeCtrl'
 
@@ -78,10 +80,11 @@ function renderStart(ctrl: HomeCtrl) {
   return (
     <div className="home__start">
       <div className="home__buttons">
-        <button className="buttonMetal"
-          oncreate={helper.ontapY(() => newGameForm.openRealTime('custom'))}
+        <button className="buttonMetal home__tasks"
+          oncreate={helper.ontapY(() => router.set('/training'))}
         >
-          {i18n('createAGame')}
+          <span className="fa fa-bullseye" aria-hidden="true" />
+          {i18n('solvePuzzle')}
         </button>
         <button className="buttonMetal"
           oncreate={helper.ontapY(() => challengeForm.open())}
@@ -169,25 +172,11 @@ function spreadNumber(
 
 function renderLobby(ctrl: HomeCtrl) {
   const tabsContent = [
-    { id: 'quick', f: () => renderQuickSetup(() => newGameForm.openRealTime('custom')) },
-    { id: 'corres', f: () => renderCorresPool(ctrl) },
+    { id: 'quick', f: () => renderQuickHome(ctrl) },
+    { id: 'corres', f: () => renderCorresHome(ctrl) },
   ]
 
   return h('div.home__lobby', [
-    h(TabNavigation, {
-      buttons: [
-        {
-          label: i18n('quickPairing')
-        },
-        {
-          label: i18n('correspondence')
-        }
-      ],
-      selectedIndex: ctrl.selectedTab,
-      onTabChange: ctrl.onTabChange,
-      wrapperClass: 'homeSetup',
-      withBottomBorder: true,
-    }),
     h(TabView, {
       selectedIndex: ctrl.selectedTab,
       tabs: tabsContent,
@@ -197,25 +186,132 @@ function renderLobby(ctrl: HomeCtrl) {
   ])
 }
 
-function renderCorresPool(ctrl: HomeCtrl) {
-  return h('div.corresPoolWrapper.native_scroller', [
-    h('table.corres_seeks', [
-      h('thead', [
-        h('tr', [
-          h('th', ''),
-          h('th', i18n('player')),
-          h('th', i18n('rating')),
-          h('th', i18n('time')),
-          h('th', i18n('mode')),
-        ]),
-      ]),
-      h('tbody', ctrl.corresPool.map(s => renderSeek(ctrl, s)))
+const quickPoolIds = ['1+0', '3+0', '5+0', '10+0', '15+10', '30+0']
+const defaultPoolId = '5+0'
+
+function availablePools(): ReadonlyArray<Pool> {
+  return xhr.cachedPools
+}
+
+function quickPools(): ReadonlyArray<Pool> {
+  const all = availablePools()
+  const pools: Pool[] = []
+  quickPoolIds.forEach(id => {
+    const pool = all.find(p => p.id === id)
+    if (pool) pools.push(pool)
+  })
+  return pools.length >= 4 ? pools : all.slice(0, 6)
+}
+
+function lastPool(): Pool | undefined {
+  const all = availablePools()
+  const savedId = settings.gameSetup.human.pool()
+  return all.find(p => p.id === savedId) ||
+    all.find(p => p.id === defaultPoolId) ||
+    all[0]
+}
+
+function startPool(pool: Pool) {
+  settings.gameSetup.human.pool(pool.id)
+  lobby.startSeeking({ id: pool.id })
+  redraw()
+}
+
+function startLastPool() {
+  const pool = lastPool()
+  if (pool) startPool(pool)
+  else newGameForm.openRealTime()
+}
+
+function renderQuickHome(ctrl: HomeCtrl) {
+  const last = lastPool()
+  const pools = quickPools()
+  const poolText = last ? last.id + ' • ' + last.perf : i18n('quickPairing')
+
+  return h('div.home__play', [
+    h('button.home__hero', {
+      type: 'button',
+      oncreate: helper.ontap(startLastPool)
+    }, [
+      h('span.home__heroIcon.fa.fa-play'),
+      h('span.home__heroText', [
+        h('span.home__heroLabel', i18n('playNow')),
+        h('span.home__heroPool', poolText),
+      ])
     ]),
+    pools.length > 0 ?
+      h('div.newGame-pools', pools.map(p => h('div', {
+        key: 'home-pool-' + p.id,
+        className: 'newGame-pool' + (last && last.id === p.id ? ' active' : ''),
+        oncreate: helper.ontap(() => startPool(p))
+      }, [
+        h('div.newGame-clock', p.id),
+        h('div.newGame-perf', p.perf),
+      ]))) :
+      h('div.home__poolsLoading', spinner.getVdom('monochrome')),
+    h('div.home__moreModes', [
+      h('button.home__moreMode', {
+        type: 'button',
+        oncreate: helper.ontap(() => newGameForm.openRealTime('custom'))
+      }, [
+        h('span.fa.fa-sliders'),
+        h('span', i18n('custom')),
+      ]),
+      h('button.home__moreMode', {
+        type: 'button',
+        oncreate: helper.ontap(() => ctrl.onTabChange(1))
+      }, [
+        h('span.fa.fa-clock-o'),
+        h('span', i18n('correspondenceChess')),
+      ]),
+    ]),
+  ])
+}
+
+function renderCorresHome(ctrl: HomeCtrl) {
+  return h('div.home__corres', [
+    h('div.home__corresHeader', [
+      h('button.home__corresBack', {
+        type: 'button',
+        oncreate: helper.ontap(() => ctrl.onTabChange(0))
+      }, [
+        h('span.fa.fa-chevron-left'),
+        h('span', i18n('play')),
+      ]),
+      h('h2.home__corresTitle', i18n('correspondenceChess')),
+    ]),
+    renderCorresPool(ctrl),
+  ])
+}
+
+function renderCorresPool(ctrl: HomeCtrl) {
+  return h('div.corresPoolWrapper', [
+    renderCorresList(ctrl),
     h('div.corres_create', [
       h('button.defaultButton', {
         oncreate: helper.ontap(newGameForm.openCorrespondence)
       }, i18n('createAGame')),
     ]),
+  ])
+}
+
+function renderCorresList(ctrl: HomeCtrl) {
+  if (!ctrl.corresLoaded) {
+    return h('div.corres_list.loading', spinner.getVdom('monochrome'))
+  }
+
+  if (ctrl.corresPool.length === 0) {
+    return h('div.corres_list.empty', [
+      h('div.corres_empty', [
+        h('div.corres_emptyIcon'),
+        h('p.corres_emptyTitle', i18n('noCorrespondenceGames')),
+        h('p.corres_emptyHint', i18n('correspondenceDesc')),
+      ])
+    ])
+  }
+
+  return h('div.corres_list.native_scroller', [
+    h('ul.corres_seeks', ctrl.corresPool.map(s => renderSeek(ctrl, s)))
   ])
 }
 
@@ -227,19 +323,27 @@ function renderSeek(ctrl: HomeCtrl, seek: CorrespondenceSeek) {
   const icon = seek.color === '' ? 'random' :
       seek.color === 'white' ? 'white' : 'black'
 
-  return h('tr', {
+  return h('button.corres_seek', {
     key: 'seek' + seek.id,
     'id': seek.id,
+    type: 'button',
     className: 'corres_seek ' + action,
     oncreate: helper.ontapY(() => ctrl[action](seek.id))
   }, [
-    h('td', h('span.color-icon.' + icon)),
-    h('td', seek.username),
-    h('td', seek.rating + (seek.provisional ? '?' : '')),
-    h('td', seek.days ? plural('nbDays', seek.days) : '∞'),
-    h('td', h('span.withIcon', {
-      'data-icon': gameIcon(seek.perf.key)
-    }, i18n(seek.mode === 1 ? 'rated' : 'casual'))),
+    h('span.color-icon.' + icon),
+    h('span.corres_seek-infos', [
+      h('span.corres_seek-user', [
+        h('span.corres_seek-username', seek.username),
+        h('span.corres_seek-rating', seek.rating + (seek.provisional ? '?' : '')),
+      ]),
+      h('span.corres_seek-meta', [
+        h('span.withIcon', {
+          'data-icon': gameIcon(seek.perf.key)
+        }, i18n(seek.mode === 1 ? 'rated' : 'casual')),
+        h('span.corres_seek-days', seek.days ? plural('nbDays', seek.days) : '∞'),
+      ]),
+    ]),
+    h('span.corres_seek-action', i18n(action === 'cancelCorresSeek' ? 'cancel' : 'joinTheGame')),
   ])
 }
 
@@ -364,4 +468,3 @@ function renderPlayban(endsAt: Date) {
     </div>
   )
 }
-

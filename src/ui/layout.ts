@@ -1,6 +1,7 @@
 import h from 'mithril/hyperscript'
 import settings from '../settings'
 import Gesture from '../utils/Gesture'
+import router from '../router'
 import { getSystemTheme } from '../theme'
 import { viewportDim } from './helper'
 import * as menu from './menu'
@@ -13,6 +14,7 @@ import friendsPopup from './friendsPopup'
 import lobby from './lobby'
 import EdgeOpenHandler, { Handlers } from './shared/sideMenu/EdgeOpenHandler'
 import MainBoard from './shared/layout/MainBoard'
+import BottomNav from './shared/BottomNav'
 import renderAnnouncement from './announceView'
 import announce from '~/announce'
 
@@ -32,8 +34,13 @@ export default {
       key,
       ...containerOpts(background)
     } : containerOpts(background)
+    const showTrainingNav = router.get().split('?')[0].startsWith('/training')
+    if (showTrainingNav) {
+      opts.className = (opts.className ? opts.className + ' ' : '') + 'with-bottom-nav'
+    }
     return h('div.view-container', opts, [
       h(MainBoard, { header, color, handlers, klass }, content),
+      showTrainingNav ? h(BottomNav) : null,
       h(MenuView),
       gamesMenu.view(),
       newGameForm.view(),
@@ -54,11 +61,11 @@ export default {
   ): Mithril.Vnode {
     const background = settings.general.theme.background()
     return h('div.view-container', containerOpts(background), [
-      h('main#page', { oncreate: handleMenuOpen }, [
+      h('main#page', { className: 'has-bottom-nav', oncreate: handleMenuOpen }, [
         h('header.main_header', header),
         renderAnnouncement(announce.get()),
         h('div#free_content.content.native_scroller', {
-          className: footer ? 'withFooter' : '',
+          className: 'withBottomNav' + (footer ? ' withFooter' : ''),
           oncreate: ({ dom }) => {
             if (scrollListener) {
               dom.addEventListener('scroll', scrollListener)
@@ -66,6 +73,7 @@ export default {
           }
         }, content),
         footer ? h('footer.main_footer', footer) : null,
+        h(BottomNav),
         h('div#menu-close-overlay.menu-backdrop', { oncreate: menu.backdropCloseHandler })
       ]),
       h(MenuView),

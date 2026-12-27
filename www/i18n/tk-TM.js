@@ -709,5 +709,6 @@ export default {
   "talkToYourChessFriends": "Ikiňiziň hem \"küşt dilini\" bilýändigiňiz sebäpli küştçi dostlaryň bilen gürleşmegi amatlylaşdyrýar.",
   "youCanAnalyseAGameMoreEffectively": "Öýjük atlaryny agtarmaly bolmasaňyz oýunlary has täsirli ýagdaýda derňäp bilersiňiz.",
   "aSquareNameAppears": "Ekranda öýjük ady peýda bolar we siz dogry öýjüge tyklamalysypyz. Mümkin boldukça köp öýjügi dogry bilmek üçin 30 sekundyňyz bar!",
-  "startTraining": "Türgenleşige başla"
+  "startTraining": "Türgenleşige başla",
+  "solvePuzzle": "Bulamagy çözüň"
 }

@@ -2,6 +2,7 @@ import { Device } from '@capacitor/device'
 import { Locale } from 'date-fns'
 import { formatDistanceStrict, formatDistanceToNowStrict, formatRelative, addSeconds} from 'date-fns'
 import settings from './settings'
+import { getPlatformLanguage } from './platform'
 
 type Quantity = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other'
 
@@ -128,6 +129,15 @@ export async function init(): Promise<string> {
   if (fromSettings && allLocales[fromSettings] !== undefined) {
     return englishPromise.then(() => loadLanguage(fromSettings))
   } else {
+    // В Яндекс Играх язык пользователя приходит из SDK. Это обязательное
+    // требование платформы; navigator/Device.getLanguageCode остаётся только
+    // запасным вариантом для запуска вне платформы.
+    const platformLanguage = getPlatformLanguage()
+    if (platformLanguage) {
+      const locale = getDefaultLocaleForLang(platformLanguage) || defaultLocale
+      return englishPromise.then(() => loadLanguage(locale))
+    }
+
     return englishPromise
     .then(() => Device.getLanguageCode())
     .then(({ value }) => loadLanguage(getDefaultLocaleForLang(value) || defaultLocale))
@@ -150,6 +160,7 @@ function loadFile(locale: string): Promise<string> {
   return import('./i18n/' + availLocale + '.js')
   .then(({ default: data }) => {
     currentLocale = availLocale
+    document.documentElement.lang = availLocale
     // some translation files don't have all the keys, merge with english
     // messages to keep a fallback to english
     messages = {
@@ -441,5 +452,14 @@ const untranslated: StringMap = {
   localEvalCaution: 'Caution: intensive usage will drain battery.',
   incorrectThreefoldClaim: 'Incorrect threefold repetition claim.',
   vibrateOnGameEvents: 'Vibrate on game events',
-  offline: 'Offline'
+  offline: 'Offline',
+  solvePuzzle: 'Solve a puzzle',
+  noCorrespondenceGames: 'No open correspondence games',
+  noLiveGames: 'No live games right now',
+  playNow: 'Play now',
+  me: 'Me',
+  tournamentsLive: 'Live',
+  tournamentsUpcoming: 'Upcoming',
+  tournamentsCompleted: 'Completed',
+  back: 'Back'
 }

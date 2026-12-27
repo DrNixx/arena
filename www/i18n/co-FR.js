@@ -850,5 +850,6 @@ export default {
   "declineNoBot": "Ùn accettu micca e sfide chì venenu di l' urdinatori.",
   "declineOnlyBot": "Ùn accettu chì e sfide chì venenu di l' autumati.",
   "comments": "Cummentarii",
-  "home": "Accoltu"
+  "home": "Accoltu",
+  "solvePuzzle": "Risolve un puzzle"
 }

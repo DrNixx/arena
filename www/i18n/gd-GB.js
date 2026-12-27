@@ -330,5 +330,6 @@ export default {
   "nbMembers:one": "%s ball",
   "nbMembers:two": "%s ball",
   "nbMembers:few": "%s ball",
-  "nbMembers:other": "%s ball"
+  "nbMembers:other": "%s ball",
+  "solvePuzzle": "Réitich pùzal"
 }

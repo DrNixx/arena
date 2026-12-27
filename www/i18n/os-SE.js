@@ -498,5 +498,6 @@ export default {
   "lessThanNbMinutes:one": "%s минутæйы къаддæр",
   "lessThanNbMinutes:other": "%s минуттыты къаддæр",
   "nbGamesInPlay:one": "%s парти",
-  "nbGamesInPlay:other": "%s партийы"
+  "nbGamesInPlay:other": "%s партийы",
+  "solvePuzzle": "Сбæрæг кæнут пазл"
 }

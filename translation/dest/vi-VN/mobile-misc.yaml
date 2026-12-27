@@ -23,3 +23,4 @@ vi-VN:
   playOnline: "Chơi trực tuyến"
   playOffline: "Chơi ngoại tuyến"
   bgThemeSyncWithSystem: "Đồng bộ với hệ thống" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Giải câu đố"

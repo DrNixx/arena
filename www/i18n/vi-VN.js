@@ -1182,5 +1182,6 @@ export default {
   "shareGameUrl": "Chia sẻ liên kết game",
   "playOnline": "Chơi trực tuyến",
   "playOffline": "Chơi ngoại tuyến",
-  "bgThemeSyncWithSystem": "Đồng bộ với hệ thống"
+  "bgThemeSyncWithSystem": "Đồng bộ với hệ thống",
+  "solvePuzzle": "Giải câu đố"
 }

@@ -1025,5 +1025,6 @@ export default {
   "shareGameUrl": "খেলার লিংক শেয়ার করুন",
   "playOnline": "অনলাইনে খেলুন",
   "playOffline": "অফলাইনে খেলুন",
-  "bgThemeSyncWithSystem": "সিস্টেম অনুযায়ী"
+  "bgThemeSyncWithSystem": "সিস্টেম অনুযায়ী",
+  "solvePuzzle": "একটি ধাঁধা সমাধান করুন"
 }

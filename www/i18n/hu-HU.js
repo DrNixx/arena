@@ -1273,5 +1273,6 @@ export default {
   "shareGameUrl": "Játék linkjének megosztása",
   "playOnline": "Online játék",
   "playOffline": "Offline játék",
-  "bgThemeSyncWithSystem": "Rendszer alapértelmezett"
+  "bgThemeSyncWithSystem": "Rendszer alapértelmezett",
+  "solvePuzzle": "Fejts meg egy feladványt"
 }

@@ -375,5 +375,6 @@ export default {
   "offline": "ઑફલાઇન",
   "settingsClockPosition": "ઘડિયાળનું સ્થળ",
   "positionRight": "જમણી તરફ",
-  "positionLeft": "ડાબી તરફ"
+  "positionLeft": "ડાબી તરફ",
+  "solvePuzzle": "કોયડો ઉકેલો"
 }

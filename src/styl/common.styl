@@ -91,6 +91,31 @@ span.fa
 .box
   background-color lighten(bgdark, 6%)
 
+.emptyState
+  min-height 60vh
+  display flex
+  flex-flow column nowrap
+  justify-content center
+  align-items center
+  padding 2em 1em
+  text-align center
+  > .emptyState_logo
+    flex 0 0 auto
+    width 72px
+    height 72px
+    margin-bottom 1em
+    background-image url(../../images/arena-bishop.svg)
+    background-position center center
+    background-repeat no-repeat
+    background-size contain
+  > .emptyState_text
+    margin 0 0 1em
+    max-width 24em
+    line-height 1.45
+    color inherit
+  > .defaultButton
+    min-width 9em
+
 /* lists */
 .items_list_block
   > .list_item
@@ -246,7 +271,7 @@ span.fa
     flex 0 0 footerHeightBigScreens
 
 .chip
-  font-family 'Noto Sans', sans-serif
+  font-family var(--font-ui)
   position absolute
   font-size 10px
   font-weight bold
@@ -288,7 +313,8 @@ signal > i.off
 .countdown-timer
   display inline
   font-weight bold
-  font-family 'Roboto'
+  font-family var(--font-numeric)
+  font-variant-numeric tabular-nums
 
 .piece-no-square
   width: 64px;

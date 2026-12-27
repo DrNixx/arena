@@ -21,3 +21,4 @@ sq-AL:
   playOnline: "Luani në internet"
   playOffline: "Luani jashtë interneti"
   bgThemeSyncWithSystem: "Njëkohësoje me sistemin" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Zgjidh një enigmë"

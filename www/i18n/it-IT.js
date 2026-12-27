@@ -1285,5 +1285,6 @@ export default {
   "shareGameUrl": "Condividi URL della partita",
   "playOnline": "Gioca online",
   "playOffline": "Gioca offline",
-  "bgThemeSyncWithSystem": "Sincronizza"
+  "bgThemeSyncWithSystem": "Sincronizza",
+  "solvePuzzle": "Risolvi una tattica"
 }

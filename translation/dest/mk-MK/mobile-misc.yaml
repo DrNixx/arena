@@ -10,3 +10,4 @@ mk-MK:
   notesSynchronizationHasFailed: "Синхронизаијата на белешки со Lichess беше неуспешна, Ве молиме пробајте повторно подоцна."
   vibrateOnGameEvents: "Вибрации при настани во играта"
   offline: "Офлајн"
+  solvePuzzle: "Решете сложувалка"

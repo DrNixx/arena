@@ -23,3 +23,4 @@ gsw-CH:
   playOnline: "Online schpille"
   playOffline: "Offline schpille"
   bgThemeSyncWithSystem: "Mit em Syschtem synchronisiere" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Taktikaufgabe lösen"

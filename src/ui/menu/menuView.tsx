@@ -31,6 +31,10 @@ export default {
         }}
       >
         {renderHeader(user)}
+        <button className="side_menu_close fa fa-times" type="button"
+          aria-label={i18n('close')}
+          oncreate={helper.ontap(() => menu.mainMenuCtrl.close())}
+        />
         <div className="native_scroller side_menu_scroller">
           {user && menu.profileMenuOpen() ? renderProfileActions(user) : renderLinks(user)}
         </div>
@@ -81,21 +85,21 @@ function renderProfileActions(user: Session) {
       </li>
       <li className="side_link" data-route={`/@/${user.id}/games?${utils.serializeQueryParameters(gamesRouteParams)}`}
       >
-        <span className="menu_icon_game" />{i18n('games')}
+        <span className="fa fa-list" />{i18n('games')}
       </li>
       <li className="side_link" data-route="/inbox">
         <span className="fa fa-envelope"/>{i18n('inbox') + ((menu.inboxUnreadCount() !== null && menu.inboxUnreadCount() > 0) ? (' (' + menu.inboxUnreadCount() + ')') : '')}
       </li>
       <li className="side_link" data-route="/account/preferences">
-        <span data-icon="%" />
+        <span className="fa fa-sliders" />
         {i18n('preferences')}
       </li>
       <li className="side_link" data-action="friends">
-        <span data-icon="f" />
+        <span className="fa fa-users" />
         {plural('nbFriendsOnline', friendsApi.count())}
       </li>
       <li className="side_link" data-nocloseaction="logout">
-        <span data-icon="w" />
+        <span className="fa fa-sign-out" />
         {i18n('logOut')}
       </li>
     </ul>
@@ -155,12 +159,12 @@ function renderLinks(user?: Session) {
       <li className="sep_link">{i18n('learnMenu')}</li>
       {online ?
         <li className="side_link" data-route="/training">
-          <span data-icon="-"/>{i18n('puzzles')}
+          <span className="fa fa-bullseye"/>{i18n('puzzles')}
         </li> : null
       }
       {!online && user ?
         <li className="side_link" data-route="/training">
-          <span data-icon="-" />{i18n('puzzles')}
+          <span className="fa fa-bullseye" />{i18n('puzzles')}
         </li> : null
       }
       <li className="side_link" data-route="/coord">
@@ -168,17 +172,12 @@ function renderLinks(user?: Session) {
       </li>
       {online ?
       <li className="sep_link">
-        {i18n('watch')}
+        {i18n('community')}
       </li> : null
       }
       {online ?
       <li className="side_link" data-route="/tv">
-        <span data-icon="1"/>{i18n('watchGames')}
-      </li> : null
-      }
-      {online ?
-      <li className="sep_link">
-        {i18n('community')}
+        <span className="fa fa-tv"/>{i18n('watchGames')}
       </li> : null
       }
       {online ?
@@ -188,7 +187,7 @@ function renderLinks(user?: Session) {
       }
       <li className="sep_link">{i18n('tools')}</li>
       <li className="side_link" data-route="/analyse">
-        <span data-icon="A" />{i18n('analysis')}
+        <span className="fa fa-line-chart" />{i18n('analysis')}
       </li>
       <li className="side_link" data-route="/editor">
         <span className="fa fa-pencil" />{i18n('boardEditor')}

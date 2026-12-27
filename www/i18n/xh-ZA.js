@@ -3,5 +3,6 @@ export default {
   "teams": "Iqela",
   "allTeams": "Onke amaqela",
   "newTeam": "Iqela elitsha",
-  "myTeams": "Amaqela am"
+  "myTeams": "Amaqela am",
+  "solvePuzzle": "Dlala iphazili"
 }

@@ -659,5 +659,6 @@ export default {
   "knowingTheChessBoard": "lo nu djuno lo judri be fi lo caxmati'yta'o cu mutce lo ka vajni ke caxmati selylarcu",
   "mostChessCourses": "so'e ctupoi be fu lo caxmati cu so'i roi pilno lo snicmaci snici'e",
   "talkToYourChessFriends": "ra se jalge lo nu filmau fa lo nu tavla lo caxmati pendo be do kei kei ki'u lo nu do'o jimpe bau lo bangu po lo caxmati",
-  "startTraining": "co'a crezenzu'e"
+  "startTraining": "co'a crezenzu'e",
+  "solvePuzzle": "lo namkei"
 }

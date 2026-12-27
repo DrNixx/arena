@@ -100,7 +100,7 @@ export function viewOnlyBoardContent(fen: string, orientation: Color, lastMove?:
 export const LoadingBoard = {
   view() {
     return layout.board(
-      connectingHeader(),
+      connectingHeader(i18n('watchGames')),
       viewOnlyBoardContent(emptyFen, 'white'),
       'roundView'
     )

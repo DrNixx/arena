@@ -1212,5 +1212,6 @@ export default {
   "shareGameUrl": "שתף/י כתובת משחק (URL)",
   "playOnline": "שחק/י (מקוון)",
   "playOffline": "שחק/י (לא מקוון)",
-  "bgThemeSyncWithSystem": "סנכרון עם המערכת"
+  "bgThemeSyncWithSystem": "סנכרון עם המערכת",
+  "solvePuzzle": "לפתור פאזל"
 }

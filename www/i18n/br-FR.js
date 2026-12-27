@@ -1129,5 +1129,6 @@ export default {
   "sharePgn": "Skignañ ur PGN",
   "shareGameUrl": "Skignañ URL ar c'hrogad",
   "playOnline": "C'hoari enlinenn",
-  "playOffline": "C'hoari ezlinenn"
+  "playOffline": "C'hoari ezlinenn",
+  "solvePuzzle": "Diskoulmañ ur c'hoari"
 }

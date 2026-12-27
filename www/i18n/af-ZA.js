@@ -1056,5 +1056,6 @@ export default {
   "shareGameUrl": "Deel spel URL",
   "playOnline": "Speel aanlyn",
   "playOffline": "Speel vanlyn",
-  "bgThemeSyncWithSystem": "Sinchroniseer met stelsel"
+  "bgThemeSyncWithSystem": "Sinchroniseer met stelsel",
+  "solvePuzzle": "Los 'n legkaart op"
 }

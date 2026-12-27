@@ -355,5 +355,6 @@ export default {
   "quitTeam": "Miala amin'ny vondrona",
   "teamRecentMembers": "Mpilalao vao niditra",
   "nbMembers:one": "mpiray vondrona %s",
-  "nbMembers:other": "mpiray vondrona %s"
+  "nbMembers:other": "mpiray vondrona %s",
+  "solvePuzzle": "Mahaiza mamaha piozila"
 }

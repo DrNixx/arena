@@ -25,7 +25,7 @@ npm run watch                 # инкрементальная пересбор�
 npm run serve                 # http-server на :8080, открывать http://localhost:8080/www
 npm start                     # watch + serve одновременно
 npm run clean                 # чистит build/ и артефакты в www/
-npm test                      # jest, 6 сьютов / 48 тестов, проходят
+npm test                      # jest, 7 сьютов / 56 тестов, проходят
 npm run lint                  # eslint, проходит чисто
 npx tsc --noEmit              # быстрая проверка типов (проходит чисто)
 ```
@@ -39,9 +39,64 @@ APP_CONFIG=yandex APP_MODE=release npm run build
 ```
 
 * `APP_CONFIG` (по умолчанию `dev`) выбирает `appconfig.<key>.json` → подставляется в `src/index.mustache`
-  → генерирует `www/index.html`. В git лежит только `appconfig.dev.json`, остальные (`prod`, `draft`, `yandex`)
-  в `.gitignore` — локальные.
+  → генерирует `www/index.html`. В git лежат `appconfig.dev.json`, `appconfig.local.json` (локальная lila)
+  и `appconfig.yandex.json`, остальные (`prod`, `draft`) в `.gitignore` — локальные.
+  `yandex` отслеживается, потому что содержит обязательный для архива Яндекс Игр относительный путь SDK
+  `/sdk.js`. Сборка для Яндекс Игр: `APP_CONFIG=yandex APP_MODE=release npm run build`; на выходе `www/`.
 * `APP_MODE` = `dev` | `release`; `release` включает strip + terser в `rollup.config.js`.
+
+### Локальный запуск в среде Яндекс Игр
+
+Для отладки с локальной lila (без live-бэкенда) используется отдельный
+`appconfig.local.json`: он смотрит на `http://localhost:8080` / `ws://localhost:8080`
+и использует относительный `/sdk.js`. Сборка запускается через официальный
+Yandex dev-прокси на `8443` (порт `8080` занят локальной lila):
+
+```bash
+APP_CONFIG=local npm run build
+npx @yandex-games/sdk-dev-proxy --dev-mode -p www --port 8443
+# открыть https://localhost:8443/
+```
+
+Локальные `lila` и `lila-ws` разрешают любой порт localhost, поэтому HTTPS-страница
+на `8443` может обращаться к HTTP API на `8080` (localhost считается доверенной зоной).
+`--dev-mode` подключает Yandex SDK dev adapter и не выдаёт подписанного игрока; тот же
+`local`-билд можно открыть в настоящем черновике `218606` с
+`game_url=https://localhost:8443` — тогда загрузится реальный Yandex SDK.
+Локальная lila уже смотрит в локальный passport (`login.chess-online.com`):
+`oidc.signature.enabled=true`, issuer `http://host.docker.internal:8081`.
+Для реального Yandex-входа passport должен быть запущен, а
+`YANDEX_GAME_SECRET` — совпадать с секретом приложения из Консоли; dev adapter
+подписанного игрока не выдаёт.
+
+В локальном passport включён `autoProvisionProviders = ['yandexGame']`: при
+первом валидном Yandex-входе passport создаёт пользователя и `user_login`, после
+чего lila создаёт пользователя в `user4`.
+
+```bash
+cd ../login.chess-online.com
+YANDEX_GAME_SECRET=<app-secret> php -S 0.0.0.0:8081 -t frontend/web tools/local-router.php
+```
+
+Обычный `npm run serve` не запускает приложение: официальный загрузчик SDK с `sdk.games.s3.yandex.net`
+работает только внутри iframe Яндекса и вне его не создаёт `YaGames`. Для локальной проверки используйте
+официальный dev-прокси, который отдаёт `www/` и локальный `/sdk.js`:
+
+```bash
+APP_CONFIG=yandex npm run build
+npx @yandex-games/sdk-dev-proxy --dev-mode -p www --port 8080
+# открыть https://localhost:8080/
+```
+
+`--dev-mode` подключает Yandex SDK dev adapter: он реализует контракт SDK, но не выдаёт подписанного игрока
+(`getPlayer({ signed: true })` вернёт пустую подпись). Вход через Яндекс можно проверить только в настоящем
+черновике: тот же прокси без `--dev-mode` и с `--app-id=218606` (ID черновика Arena). Подробнее — в
+`README.md`.
+
+Порт `8080` важен при проверке против live-бэкенда: его allowlist знает
+`https://localhost:8080`, но не произвольный порт. Локальные `lila`/`lila-ws` после
+правок принимают любой порт localhost. Для запуска Yandex-прокси на `8080` при
+поднятом `lila-docker` его nginx нужно остановить (`docker compose stop nginx`).
 
 ### Линтер
 
@@ -99,7 +154,8 @@ APP_CONFIG=yandex APP_MODE=release npm run build
 * **Конфиг** — `window.lichess`, инжектится в `www/index.html` из mustache-шаблона, читается `src/config.ts`.
   `apiVersion: 5` → заголовок `Accept: application/vnd.lichess.v5+json`.
 * **CSP задан в `src/index.mustache`**: `connect-src` содержит `{{{apiEndPoint}}}`/`{{{socketEndPoint}}}`,
-  `script-src` разрешает `https://*.yandex.net`. При смене хоста бэкенда правь шаблон, иначе всё молча отвалится.
+  `script-src` разрешает `https://*.yandex.net` (SDK и его чанки) и `https://yastatic.net` (полифиллы SDK).
+  При смене хоста бэкенда правь шаблон, иначе всё молча отвалится.
 * **Stockfish** копируется из `stockfish/` в `www/` на шаге `postbuild`.
 
 ## Авторизация и сессии (главное отличие форка)
@@ -116,9 +172,9 @@ YaGames.init() -> setSdk(ysdk) + setUnauthorizedHandler -> initNetwork -> settin
 
 `src/sdk.ts` — синглтон (`setSdk`/`getSdk`); `getSdk()` бросает внятную ошибку, если его позвали
 до того, как разрешился `YaGames.init()`. Скрипт SDK подключается синхронно в `<head>`
-по `{{{sdkUrl}}}`: `dev`/`yandex` тянут `https://sdk.games.s3.yandex.net/sdk.js`, `prod`/`draft` ожидают
-самохостящийся `/sdk.js` рядом с `index.html` (в репозитории его нет — файл кладётся при деплое,
-`www/*.js` в `.gitignore`).
+по `{{{sdkUrl}}}`: `dev` тянет `https://sdk.games.s3.yandex.net/sdk.js`, `yandex` и `local` — относительный
+`/sdk.js` (для архива Яндекс Игр и локального dev-прокси), `prod`/`draft` тоже ожидают `/sdk.js` рядом с `index.html`
+(в репозитории его нет — файл кладётся платформой при деплое, `www/*.js` в `.gitignore`).
 
 `src/storage.ts` — тоже поверх SDK (`ysdk.getStorage()`, `SafeStorage` ≈ localStorage). Поэтому **всё
 хранилище асинхронное** (`settings`, `session`, `sessionId`) и недоступно до инициализации SDK. Старый
@@ -175,6 +231,17 @@ YaGames.init() -> setSdk(ysdk) + setUnauthorizedHandler -> initNetwork -> settin
 для оффлайна (`restoreStoredSession()`), а идентификатор игрока Yandex — под `yandexPlayerId`.
 Все три ключа чистит `onLogout()`.
 
+### Платформенные вызовы Яндекса
+
+`src/platform.ts`:
+
+* `getPlatformLanguage()` читает `ysdk.environment.i18n.lang`; `i18n.init()` использует его в первую
+  очередь и только без результата откатывается к `Device.getLanguageCode()`. Автоопределение языка через
+  SDK — обязательное требование модерации, поэтому происходит на старте и до загрузки переводов.
+* `markGameReady()` вызывает `ysdk.features.LoadingAPI.ready()` ровно один раз — после первого успешного
+  рендера маршрута (`router.onRouteMatch`). Вызывать его раньше (до появления UI) нельзя: платформа
+  считает игру готовой и убирает свой загрузочный экран.
+
 ### Восстановление при 401
 
 `http.ts` держит хук `setUnauthorizedHandler()` — инъекция, а не импорт `session.ts`, чтобы не заводить
@@ -192,6 +259,7 @@ YaGames.init() -> setSdk(ysdk) + setUnauthorizedHandler -> initNetwork -> settin
 ### Обновление и выход
 
 * `refresh()` / `backgroundRefresh()` / `rememberLogin()` — все три идут в `GET /account/info`.
+  `refresh()` для анонимного игрока сразу выходит: без сессии запрос всё равно вернул бы 401.
   Ветка `401` в `refresh()` (сброс сессии, `signals.afterLogout`, тост) осталась последним рубежом —
   до неё дело доходит, только когда автоматическое восстановление не помогло.
 * `logout()` — `POST /logout`, затем `onLogout()` (чистит `session`, `sessionId`, `yandexPlayerId`) и
@@ -224,10 +292,41 @@ YaGames.init() -> setSdk(ysdk) + setUnauthorizedHandler -> initNetwork -> settin
   вне i18n.
 * `Session` всё ещё несёт legacy-поля lichess: `confirmEmail()`, `SignupData`/`EmailConfirm`, `setKidMode()` —
   логина по паролю нет, но типы и вызовы остались.
-* `appconfig.yandex.json` указывает на настоящие `lichess.org`/`socket.lichess.org`, а не на бэкенд проекта —
-  проверяй, какой конфиг собираешь.
+* `appconfig.yandex.json` отслеживается и указывает на бэкенд проекта с относительным `/sdk.js`. Для
+  размещения на своём домене (не архивом в Консоли) понадобится отдельный локальный конфиг с абсолютным
+  `https://sdk.games.s3.yandex.net/sdk.js` либо проксирование `/sdk.js` на своём домене.
 * У `getPlayer` лимит **20 вызовов за 5 минут**. `loginInternal()` запрашивает подпись при каждом входе,
   а гонка на старте плюс реконнекты сокета могут этот лимит подъедать.
+
+## UI-решения (память проекта)
+
+Раздел фиксирует принятые решения по мобильному интерфейсу. Основной сценарий — 390×844 и 320×640,
+тёмная и светлая темы. При изменении этих мест обновлять раздел.
+
+* Нижняя навигация — `src/ui/shared/BottomNav.ts`: «Игра», «Задачи», «Турниры», «Профиль» (гостю — «Войти»).
+  Показывается на `layout.free` и в задачах (`layout.board` для `/training`), скрыта в партиях и анализе;
+  учитывает `safe-area`. Тач-зоны — от 44 px.
+* Главная: hero «Играть» с последним контролем (`settings.gameSetup.human.pool()`, по умолчанию `5+0`),
+  6 быстрых плиток (`1+0` … `30+0`), ссылки «Своя игра» и «По переписке». Старые вкладки убраны.
+* «Решить задачу» — первая в блоке действий, с золотой иконкой и рамкой; «Задачи» — второй пункт
+  нижней навигации. Это осознанное решение пользователя — не менять без явной просьбы.
+* Фон главной — слон из `www/images/arena-bishop.svg`: `opacity 0.35` в тёмной теме и `0.26` в светлой,
+  без scrim; плитки полупрозрачные, 3D-кнопки `.buttonMetal` сохранены. Не менять прозрачность
+  и подложки без явной просьбы.
+* Шапка: у кнопки игр справа остаётся иконка-доска, при отсутствии активных партий добавляется золотой «+».
+  Есть доступные подписи (`aria-label`) у меню, игр, друзей, кнопки «Назад» и закладки.
+* Боковое меню: крестик закрытия, «Смотреть игры» перенесено в группу «Сообщество»,
+  навигационные иконки переведены на Font Awesome; шахматные глифы остаются кастомными.
+* Пустые состояния: переписка, трансляции (`/tv`), загрузка движка (`/ai`), карточка турнира до старта.
+  TV различает таймаут пустого потока и ошибку.
+* i18n: добавлены ключи `playNow`, `noCorrespondenceGames`, `noLiveGames`, `me`,
+  `tournamentsLive`/`tournamentsUpcoming`/`tournamentsCompleted`, `back`. Русские переводы — в
+  `translation/dest/ru-RU/mobile-misc.yaml` и `www/i18n/ru-RU.js`, fallback — в `src/i18n.ts`.
+  Русская подпись языка — «Язык» (переопределение mobile-misc, а не lila-перевод).
+* Типографика: UI — `--font-ui` (Noto Sans), цифры и таймеры — `--font-numeric` (Roboto) с `tabular-nums`;
+  кнопки наследуют UI-шрифт. Доступность: pinch-zoom разрешён, `<html lang>` обновляется при смене языка,
+  добавлены focus-ring’и для `:focus-visible` и aria-подписи у ключевых иконок.
+* Новые файлы, которые нельзя потерять: `src/ui/shared/BottomNav.ts`, `www/images/arena-bishop.svg`.
 
 ## Соглашения
 

@@ -1281,5 +1281,6 @@ export default {
   "shareGameUrl": "Oyun bağlantısını paylaş",
   "playOnline": "Çevrimiçi oyna",
   "playOffline": "Çevrimdışı oyna",
-  "bgThemeSyncWithSystem": "Cihazın ayarlarını kullan"
+  "bgThemeSyncWithSystem": "Cihazın ayarlarını kullan",
+  "solvePuzzle": "Bir bulmacayı çözün"
 }

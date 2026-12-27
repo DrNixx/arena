@@ -986,5 +986,6 @@ export default {
   "shareGameUrl": "แบ่งปัน URL เกม",
   "playOnline": "เล่นออนไลน์",
   "playOffline": "เล่นออฟไลน์",
-  "bgThemeSyncWithSystem": "ที่ตรงกับระบบ"
+  "bgThemeSyncWithSystem": "ที่ตรงกับระบบ",
+  "solvePuzzle": "ไขปริศนา"
 }

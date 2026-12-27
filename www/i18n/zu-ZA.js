@@ -271,5 +271,6 @@ export default {
   "winnerColor": "Umbala wokuwina",
   "date": "Usuku",
   "sortBy": "Hlunga nge",
-  "onlyAnalysed": "Imidlalo kuphela lapho ukuhlaziywa kwekhompyutha kutholakala khona"
+  "onlyAnalysed": "Imidlalo kuphela lapho ukuhlaziywa kwekhompyutha kutholakala khona",
+  "solvePuzzle": "Xazulula iphazili"
 }

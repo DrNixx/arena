@@ -193,5 +193,6 @@ export default {
   "solved": "شیکارکراو",
   "failed": "شکست",
   "playedXTimes:one": "%s جار یاریت کردووە",
-  "playedXTimes:other": "%s جار یاریت کردووە"
+  "playedXTimes:other": "%s جار یاریت کردووە",
+  "solvePuzzle": "پازڵێک چارەسەر بکە"
 }

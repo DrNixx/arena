@@ -106,6 +106,25 @@
   @media only screen and (min-width 800px)
     margin-top 0
 
+.tournamentWaiting
+  display flex
+  flex-flow column nowrap
+  align-items center
+  width 100%
+  margin-top 1em
+  padding 1.5em 1em
+  border-radius 4px
+  text-align center
+  > p
+    margin 0
+    font-size 0.9em
+  > .tournamentWaiting-clock
+    margin-top 0.5em
+    font-family var(--font-numeric)
+    font-variant-numeric tabular-nums
+    font-size 1.6em
+    font-weight bold
+
 .on-fire
   &:before
     content: attr(data-icon)
@@ -208,7 +227,7 @@
 .timeInfo
   > strong
     font-weight bold
-    font-family 'Roboto'
+    font-family var(--font-numeric)
     font-size 1.2em
 
 .tournamentMiniBoard

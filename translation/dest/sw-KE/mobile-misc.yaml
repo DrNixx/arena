@@ -18,3 +18,4 @@ sw-KE:
   playOnline: "Cheza mtandaoni"
   playOffline: "Cheza nje ya mtandaoni"
   bgThemeSyncWithSystem: "Sawazisha kwa seva" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Tatua fumbo"

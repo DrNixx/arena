@@ -23,3 +23,4 @@ an-ES:
   playOnline: "Chugar en linia"
   playOffline: "Chugar sin connexión"
   bgThemeSyncWithSystem: "Sincronizar con o sistema" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Resolver un problema"

@@ -1057,5 +1057,6 @@ export default {
   "shareGameUrl": "O'yin URL ini ulashish",
   "playOnline": "Online o'ynash",
   "playOffline": "Offline o'ynash",
-  "bgThemeSyncWithSystem": "Telefon tizimi bilan temani boshqarish"
+  "bgThemeSyncWithSystem": "Telefon tizimi bilan temani boshqarish",
+  "solvePuzzle": "Jumboqni yeching"
 }

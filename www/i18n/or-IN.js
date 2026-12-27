@@ -344,5 +344,6 @@ export default {
   "shareGameUrl": "ଖେଳ URL ଅଂଶୀଦାର କରନ୍ତୁ",
   "playOnline": "ଅନଲାଇନ୍ ଖେଳନ୍ତୁ",
   "playOffline": "ଅଫଲାଇନ୍ ଖେଳନ୍ତୁ",
-  "bgThemeSyncWithSystem": "ସିଷ୍ଟମ୍ ସହ ଖାପ ଖୁଆଇବା"
+  "bgThemeSyncWithSystem": "ସିଷ୍ଟମ୍ ସହ ଖାପ ଖୁଆଇବା",
+  "solvePuzzle": "ଗୋଟିଏ ପଜଲ୍ ସମାଧାନ କରନ୍ତୁ"
 }

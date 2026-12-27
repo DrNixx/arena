@@ -1196,5 +1196,6 @@ export default {
   "shareGameUrl": "Bagikan URL permainan",
   "playOnline": "Main Online",
   "playOffline": "Main Offline",
-  "bgThemeSyncWithSystem": "Sinkronkan dengan sistem"
+  "bgThemeSyncWithSystem": "Sinkronkan dengan sistem",
+  "solvePuzzle": "Selesaikan teka-teki"
 }

@@ -243,6 +243,12 @@ function tournamentLeaderboard(ctrl: TournamentCtrl) {
   return (
     <div className="tournamentLeaderboard">
 
+      {players.length === 0 && !data.isStarted && !data.isFinished && data.secondsToStart !== undefined ?
+        <div className="tournamentWaiting box">
+          <p>{i18n('timeBeforeTournamentStarts')}</p>
+          <div className="tournamentWaiting-clock">{timeInfo(data.secondsToStart)}</div>
+        </div> : null}
+
       <ul
         className={'tournamentStandings box' + (ctrl.isLoadingPage ? ' loading' : '')}
         oncreate={helper.ontap(e => handlePlayerInfoTap(ctrl, e), undefined, undefined, getLeaderboardItemEl)}
@@ -260,7 +266,7 @@ function tournamentLeaderboard(ctrl: TournamentCtrl) {
             data-icon="7"
             oncreate={helper.ontap(ctrl.toggleFocusOnMe)}
           >
-            <span>Me</span>
+            <span>{i18n('me')}</span>
           </button> : null
         }
       </div>

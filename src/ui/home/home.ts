@@ -1,3 +1,4 @@
+import h from 'mithril/hyperscript'
 import socket from '../../socket'
 import signals from '../../signals'
 import { safeStringToNum } from '../../utils'
@@ -32,7 +33,10 @@ export default {
   },
 
   view() {
-    const header = dropShadowHeader('Chess-Online Arena')
+    const header = dropShadowHeader(h('span.arena-brand', [
+      h('span.arena-logo', { 'aria-hidden': 'true' }),
+      h('span.arena-brand-name', 'Chess-Online Arena'),
+    ]))
 
     return layout.free(
       header,

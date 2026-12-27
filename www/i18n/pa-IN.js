@@ -110,5 +110,6 @@ export default {
   "myTeams": "ਮੇਰੀਆਂ ਟੀਮਾਂ",
   "noTeamFound": "ਕੋਈ ਟੀਮ ਨਹੀਂ ਮਿਲੀ",
   "joinTeam": "ਟੀਮ ਵਿਚ ਸ਼ਾਮਲ ਹੋਵੋ",
-  "quitTeam": "ਟੀਮ ਛੱਡੋ"
+  "quitTeam": "ਟੀਮ ਛੱਡੋ",
+  "solvePuzzle": "ਇੱਕ ਪਹੇਲੀ ਨੂੰ ਹੱਲ ਕਰੋ"
 }

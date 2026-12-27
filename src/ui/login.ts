@@ -12,11 +12,11 @@ export default {
   login,
 }
 
-function login(e: Event) {
+function login(e: Event): boolean | Promise<boolean> {
   if (loading) return false
   e.preventDefault()
   loading = true
-  session.login()
+  return session.login()
     .then((success) => {
         loading = false
         if (success) {
@@ -27,6 +27,7 @@ function login(e: Event) {
             challengesApi.refresh()
             session.refresh()
         }
+        return success
     })
     .catch((err: ErrorResponse) => {
         loading = false
@@ -38,5 +39,6 @@ function login(e: Event) {
                 }
             }
         }
+        return false
     })
 }

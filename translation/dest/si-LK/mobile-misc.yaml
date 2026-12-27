@@ -1,3 +1,4 @@
 si-LK:
   positionRight: "දකුණ" #As in "right-hand side"; not truth, morality, or law
   positionLeft: "වම" #As in "left-hand side"; not political or past participle
+  solvePuzzle: "පහේළිකාවක් විසඳන්න"

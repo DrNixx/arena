@@ -326,5 +326,6 @@ export default {
   "declineNoBot": "මම බොට් වලින් අභියෝග භාර ගන්නේ නැහැ.",
   "declineOnlyBot": "මම පිළිගන්නේ බොට් වලින් ලැබෙන අභියෝග පමණි.",
   "positionRight": "දකුණ",
-  "positionLeft": "වම"
+  "positionLeft": "වම",
+  "solvePuzzle": "පහේළිකාවක් විසඳන්න"
 }

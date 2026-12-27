@@ -1,6 +1,7 @@
 
 headerHeight = 56px
 footerHeight = 45px
+navHeight = 56px
 footerHeightBigScreens = 55px
 
 :root
@@ -8,6 +9,9 @@ footerHeightBigScreens = 55px
   --sar env(safe-area-inset-right)
   --sab env(safe-area-inset-bottom)
   --sal env(safe-area-inset-left)
+  // UI copy uses Noto Sans; clocks and numeric data use Roboto.
+  --font-ui 'Noto Sans', sans-serif
+  --font-numeric 'Roboto', sans-serif
 
   --content-height 'calc(100vh - %s - env(safe-area-inset-top))' % headerHeight
 

@@ -23,3 +23,4 @@ hu-HU:
   playOnline: "Online játék"
   playOffline: "Offline játék"
   bgThemeSyncWithSystem: "Rendszer alapértelmezett" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Fejts meg egy feladványt"

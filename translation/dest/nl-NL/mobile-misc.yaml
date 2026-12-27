@@ -23,3 +23,4 @@ nl-NL:
   playOnline: "Online spelen"
   playOffline: "Offline spelen"
   bgThemeSyncWithSystem: "Synchroniseren met systeem" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "Los een puzzel op"

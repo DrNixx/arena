@@ -69,11 +69,9 @@ export default {
           h('span.fa.fa-trophy'),
           this.ctrl.tournament.fullName
         ]),
-        h('h2.header-subTitle.tournament-subtTitle',
         !tournament.isFinished && !tournament.isStarted ?
-          timeInfo(tournament.secondsToStart, 'Starting in') :
-          timeInfo(tournament.secondsToFinish, '')
-        )
+          null :
+          h('h2.header-subTitle.tournament-subtTitle', timeInfo(tournament.secondsToFinish, ''))
       ]))
     )
 

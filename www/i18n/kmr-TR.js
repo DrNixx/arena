@@ -949,5 +949,6 @@ export default {
   "shareGameUrl": "URLya lîstikê parve bike",
   "playOnline": "Online bilîze",
   "playOffline": "Offline bilîze",
-  "bgThemeSyncWithSystem": "Bi sîstemê re senkronîze bike"
+  "bgThemeSyncWithSystem": "Bi sîstemê re senkronîze bike",
+  "solvePuzzle": "Puzzelek çareser bikin"
 }

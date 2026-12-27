@@ -1,5 +1,5 @@
 html
-  font-family 'Noto Sans', sans-serif
+  font-family var(--font-ui)
 
 body
   fluid-type(14px, 18px)
@@ -147,6 +147,24 @@ main
   text-overflow ellipsis
   white-space nowrap
   letter-spacing -0.5px
+  .arena-brand
+    display flex
+    flex-flow row nowrap
+    align-items center
+    min-width 0
+    > .arena-logo
+      flex 0 0 auto
+      width 22px
+      height 22px
+      margin-right 8px
+      background-image url(../../images/arena-bishop.svg)
+      background-position center center
+      background-repeat no-repeat
+      background-size contain
+    > .arena-brand-name
+      overflow hidden
+      text-overflow ellipsis
+      white-space nowrap
   &.withSub
     display flex
     flex-flow column nowrap
@@ -258,6 +276,24 @@ main
     speak: none;
     line-height: 1;
     -webkit-font-smoothing: antialiased;
+  > .game_menu_add
+    position absolute
+    top 33px
+    right 5px
+    width 14px
+    height 14px
+    display flex
+    align-items center
+    justify-content center
+    border-radius 50%
+    background gold
+    color headerBgDark
+    font-family var(--font-ui)
+    font-size 14px
+    font-weight bold
+    line-height 1
+    pointer-events none
+    box-shadow 0 1px 2px rgba(0, 0, 0, 0.5)
 
 @media only screen and (min-width 600px)
   .friends_button
@@ -274,11 +310,19 @@ main
   flex-flow column nowrap
   &.withFooter
     height 'calc(var(--content-height) - %s - env(safe-area-inset-bottom))' % footerHeight
+  &.withBottomNav
+    height 'calc(var(--content-height) - %s - env(safe-area-inset-bottom))' % navHeight
+    &.withFooter
+      height 'calc(var(--content-height) - %s - %s - env(safe-area-inset-bottom))' % (footerHeight navHeight)
   &.fullScreen
     height 100%
   @media only screen and (orientation portrait) and (min-width 768px) and (min-height 768px)
     &.withFooter
       height 'calc(var(--content-height) - %s - env(safe-area-inset-bottom))' % footerHeightBigScreens
+    &.withBottomNav
+      height 'calc(var(--content-height) - %s - env(safe-area-inset-bottom))' % navHeight
+      &.withFooter
+        height 'calc(var(--content-height) - %s - %s - env(safe-area-inset-bottom))' % (footerHeightBigScreens navHeight)
 
 .main_footer
   flex 0 0 footerHeight
@@ -288,3 +332,68 @@ main
   margin-bottom: env(safe-area-inset-bottom);
   @media only screen and (orientation portrait) and (min-width 768px) and (min-height 768px)
     flex 0 0 footerHeightBigScreens
+
+.has-bottom-nav
+  .main_footer
+    // нижний safe-area теперь принадлежит панели навигации
+    margin-bottom 0
+
+.bottom_nav
+  height 'calc(%s + env(safe-area-inset-bottom))' % navHeight
+  display flex
+  flex-flow row nowrap
+  align-items stretch
+  padding-bottom env(safe-area-inset-bottom)
+  background-color headerBgDark
+  border-top 1px solid rgba(255, 255, 255, 0.08)
+  color rgba(255, 255, 255, 0.62)
+
+.bottom_nav_button
+  flex 1 1 0
+  min-width 0
+  display flex
+  flex-flow column nowrap
+  align-items center
+  justify-content center
+  padding 4px 2px 2px
+  color inherit
+  font-size 11px
+  line-height 1
+  text-align center
+  background transparent
+  border none
+  transition color 150ms
+  > .fa
+    margin-right 0
+    margin-bottom 4px
+    font-size 20px
+    color inherit
+  &.active
+    color tabsActive
+    box-shadow inset 0 2px 0 tabsActive
+  &:active
+    opacity 0.65
+
+.view-container.light
+  .bottom_nav
+    background-color themeBgLightHeader
+    border-top-color darken(themeBgLightHeader, 10%)
+    color rgba(themeBgLightText, 0.62)
+  .bottom_nav_button.active
+    color tabsActive
+
+.view-container.transp
+  .bottom_nav
+    background-color rgba(0, 0, 0, 0.55)
+    border-top-color rgba(255, 255, 255, 0.08)
+    color rgba(255, 255, 255, 0.65)
+
+.view-container.with-bottom-nav
+  .content_round
+    height 'calc(var(--content-height) - %s - env(safe-area-inset-bottom))' % navHeight
+  > .bottom_nav
+    position absolute
+    bottom 0
+    left 0
+    right 0
+    z-index 50

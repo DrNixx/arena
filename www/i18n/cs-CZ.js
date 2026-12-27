@@ -1343,5 +1343,6 @@ export default {
   "shareGameUrl": "Sdílet URL hry",
   "playOnline": "Hrát online",
   "playOffline": "Hrát offline",
-  "bgThemeSyncWithSystem": "Systémové nastaveníi"
+  "bgThemeSyncWithSystem": "Systémové nastaveníi",
+  "solvePuzzle": "Vyřešte úlohu"
 }

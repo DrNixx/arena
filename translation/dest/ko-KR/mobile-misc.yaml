@@ -23,3 +23,4 @@ ko-KR:
   playOnline: "온라인 플레이"
   playOffline: "오프라인 플레이"
   bgThemeSyncWithSystem: "기기와 동기화" #Settings to synchronise background theme (dark or light) with the operating system (to support daynight automatic switch)
+  solvePuzzle: "퍼즐 풀기"

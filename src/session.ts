@@ -421,6 +421,10 @@ async function rememberLogin(): Promise<Session> {
 }
 
 async function refresh(): Promise<void> {
+    // У анонимного игрока нет сессии, которую можно обновить. Запрос всё равно
+    // завершился бы 401 и засорил консоль ошибкой при каждом возврате фокуса.
+    if (!isConnected()) return;
+
     try {
         const data = await fetchJSON<Session>('/account/info', { cache: 'reload' });
         session = data;

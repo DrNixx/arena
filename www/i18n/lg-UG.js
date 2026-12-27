@@ -16,5 +16,6 @@ export default {
   "white": "Enjelu",
   "black": "Enzilugavu",
   "randomColor": "Random side",
-  "createAGame": "Kola omuzanyo"
+  "createAGame": "Kola omuzanyo",
+  "solvePuzzle": "Kola ebibuuzo eby'amagezi"
 }

@@ -1152,5 +1152,6 @@ export default {
   "shareGameUrl": "Ndani URL loje me të tjerë",
   "playOnline": "Luani në internet",
   "playOffline": "Luani jashtë interneti",
-  "bgThemeSyncWithSystem": "Njëkohësoje me sistemin"
+  "bgThemeSyncWithSystem": "Njëkohësoje me sistemin",
+  "solvePuzzle": "Zgjidh një enigmë"
 }

@@ -9,5 +9,6 @@ export default {
   "usernameOrEmail": "Nāmaṃ",
   "gamesPlayed": "Kīḷā kīḷitā",
   "nbGames:one": "%ssa kīḷā",
-  "nbGames:other": "%ssa kīḷā"
+  "nbGames:other": "%ssa kīḷā",
+  "solvePuzzle": "Kīḷaṃ kīḷāhi"
 }

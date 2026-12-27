@@ -1171,5 +1171,6 @@ export default {
   "shareGameUrl": "Compartir lo vinclo d'a partida",
   "playOnline": "Chugar en linia",
   "playOffline": "Chugar sin connexión",
-  "bgThemeSyncWithSystem": "Sincronizar con o sistema"
+  "bgThemeSyncWithSystem": "Sincronizar con o sistema",
+  "solvePuzzle": "Resolver un problema"
 }

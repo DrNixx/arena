@@ -1261,5 +1261,6 @@ export default {
   "shareGameUrl": "اشتراک لینک بازی",
   "playOnline": "بازی انلاین",
   "playOffline": "بازی افلاین",
-  "bgThemeSyncWithSystem": "هماهنگ با تم دستگاه"
+  "bgThemeSyncWithSystem": "هماهنگ با تم دستگاه",
+  "solvePuzzle": "حل یک پازل"
 }

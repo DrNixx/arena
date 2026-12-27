@@ -80,5 +80,6 @@ export default {
   "nbWins:one": "%s  ګټلي",
   "nbWins:other": "%s  ګټلي",
   "nbLosses:one": "%s  بایللي",
-  "nbLosses:other": "%s  بایللي"
+  "nbLosses:other": "%s  بایللي",
+  "solvePuzzle": "یو معما حل کړئ"
 }

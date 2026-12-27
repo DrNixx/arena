@@ -1285,5 +1285,6 @@ export default {
   "shareGameUrl": "Compartir URL da partida",
   "playOnline": "Xogar en liña",
   "playOffline": "Xogar offline",
-  "bgThemeSyncWithSystem": "Sincronizar co sistema"
+  "bgThemeSyncWithSystem": "Sincronizar co sistema",
+  "solvePuzzle": "Resolver un crebacabezas"
 }

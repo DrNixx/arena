@@ -16,19 +16,25 @@ import { BaseUser } from '../../lichess/interfaces/user'
 
 export function menuButton() {
   return h('button.fa.fa-navicon.main_header_button.menu_button', {
+    'aria-label': i18n('menu'),
     oncreate: helper.ontap(menu.mainMenuCtrl.toggle)
   })
 }
 
 export function backButton(title?: Mithril.Children): Mithril.Children {
   return h('div.back_button', [
-    h('button', { oncreate: helper.ontap(router.backHistory) }, backArrow),
+    h('button', {
+      'aria-label': i18n('back'),
+      oncreate: helper.ontap(router.backHistory)
+    }, backArrow),
     title !== undefined ? typeof title === 'string' ? h('div.main_header_title', title) : title : null
   ])
 }
 
 export function bookmarkButton(action: () => void, flag: boolean): Mithril.Children {
   return session.isConnected() ? h('button.main_header_button.bookmarkButton', {
+    'aria-label': i18n('bookmarkThisGame'),
+    'aria-pressed': flag,
     oncreate: helper.ontap(
       action,
       () => Toast.show({ text: i18n('bookmarkThisGame'), duration: 'short', position: 'top' })
@@ -43,7 +49,7 @@ export function friendsButton() {
 
   return (
     <button className="main_header_button friends_button" data-icon="f"
-      data-button="friends"
+      data-button="friends" aria-label={i18n('friends')}
     >
     {nbFriends > 0 ?
       <span className="chip nb_friends">{nbFriends}</span> : null
@@ -60,6 +66,7 @@ function gamesButton() {
   boardTheme = boardTheme || settings.general.theme.board()
   const myTurns = session.myTurnGames().length
   const nbIncomingChallenges = challengesApi.incoming().length
+  const hasActiveGames = session.nowPlaying().length > 0 || challengesApi.all().length > 0
   const className = [
     'main_header_button',
     'game_menu_button',
@@ -68,7 +75,12 @@ function gamesButton() {
   ].join(' ')
 
   return (
-    <button className={className} data-button="games">
+    <button className={className} data-button="games"
+      aria-label={hasActiveGames ? i18n('games') : i18n('createAGame')}
+    >
+      {!hasActiveGames ?
+        <span className="game_menu_add" aria-hidden="true">+</span> : null
+      }
       {!nbIncomingChallenges && myTurns ?
         <span className="chip nb_playing">{myTurns}</span> : null
       }

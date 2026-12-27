@@ -1196,5 +1196,6 @@ export default {
   "shareGameUrl": "Podijeli URL partije",
   "playOnline": "Igraj na mreži",
   "playOffline": "Igraj izvan mreže",
-  "bgThemeSyncWithSystem": "Sinkronizacija s telefonom"
+  "bgThemeSyncWithSystem": "Sinkronizacija s telefonom",
+  "solvePuzzle": "Riješite zadatak"
 }

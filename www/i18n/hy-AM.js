@@ -1049,5 +1049,6 @@ export default {
   "shareGameUrl": "Տարածել խաղի հղումը",
   "playOnline": "Խաղալ առցանց",
   "playOffline": "Խաղալ օֆլայն",
-  "bgThemeSyncWithSystem": "Սինքրոնացնել համակարգի հետ"
+  "bgThemeSyncWithSystem": "Սինքրոնացնել համակարգի հետ",
+  "solvePuzzle": "Լուծեք հանելուկ"
 }

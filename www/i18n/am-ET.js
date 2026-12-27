@@ -40,5 +40,6 @@ export default {
   "computerAnalysisAvailable": "የኮምፒውተር ትንተና ይገኛል",
   "analysis": "የትንተና ሰሌዳ",
   "depthX": "ጥልቀት %s",
-  "usingServerAnalysis": "የሰርቨር ትንተና"
+  "usingServerAnalysis": "የሰርቨር ትንተና",
+  "solvePuzzle": "የቁጥር ጨዋታን ይፍቱ"
 }

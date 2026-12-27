@@ -1285,5 +1285,6 @@ export default {
   "shareGameUrl": "Jaa pelin URL",
   "playOnline": "Pelaa verkossa",
   "playOffline": "Pelaa offline-tilassa",
-  "bgThemeSyncWithSystem": "Käyttöjärjestelmäni mukainen"
+  "bgThemeSyncWithSystem": "Käyttöjärjestelmäni mukainen",
+  "solvePuzzle": "Ratkaise pulma"
 }

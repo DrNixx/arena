@@ -1285,5 +1285,16 @@ export default {
   "shareGameUrl": "Partager l'URL de la partie",
   "playOnline": "Jouer en ligne",
   "playOffline": "Jouer hors ligne",
-  "bgThemeSyncWithSystem": "Synchroniser avec le système"
+  "bgThemeSyncWithSystem": "Synchroniser avec le système",
+  "solvePuzzle": "Résoudre un problème",
+  "back": "Retour",
+  "me": "Moi",
+  "noCorrespondenceGames": "Aucune partie par correspondance ouverte",
+  "noLiveGames": "Aucune partie en direct pour le moment",
+  "playNow": "Jouer maintenant",
+  "tournamentsLive": "En cours",
+  "tournamentsUpcoming": "À venir",
+  "tournamentsCompleted": "Terminés",
+  "localEvalCaution": "Attention : une utilisation intensive videra la batterie.",
+  "incorrectThreefoldClaim": "Réclamation incorrecte de triple répétition"
 }

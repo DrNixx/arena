@@ -35,5 +35,6 @@ export default {
   "blackLeftTheGame": "ireng kabur seko dulanan",
   "computerAnalysis": "AnalisaKomputer",
   "fromPosition": "seka posisi",
-  "continueFromHere": "lanjut seka kene"
+  "continueFromHere": "lanjut seka kene",
+  "solvePuzzle": "Rampungake teka-teki"
 }

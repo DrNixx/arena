@@ -593,5 +593,6 @@ export default {
   "shareGameUrl": "Kongsi URL permainan",
   "playOnline": "Main dalam talian",
   "playOffline": "Main luar talian",
-  "bgThemeSyncWithSystem": "Segerak dengan sistem"
+  "bgThemeSyncWithSystem": "Segerak dengan sistem",
+  "solvePuzzle": "Selesaikan teka-teki"
 }

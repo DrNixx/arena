@@ -44,6 +44,7 @@ export default class HomeCtrl {
   public socket?: SocketIFace
 
   public corresPool: ReadonlyArray<CorrespondenceSeek>
+  public corresLoaded = false
   public dailyPuzzle?: PuzzleData
   public featuredGame?: FeaturedGame2
   public featuredTournaments?: readonly TournamentListItem[]
@@ -162,6 +163,10 @@ export default class HomeCtrl {
         .catch(() => {
           this.timelineData = {entries: [], users: {}}
         })
+
+      if (this.selectedTab === 1) {
+        this.reloadCorresPool()
+      }
     }
   }
 
@@ -208,7 +213,12 @@ export default class HomeCtrl {
           this.corresPool = fixSeeks(d)
             .filter(s => settings.game.supportedVariants.includes(s.variant.key))
             .sort((a, b) => a.rating > b.rating ? -1 : 1)
+          this.corresLoaded = true
           this.redrawIfNotScrolling()
+        })
+        .catch(() => {
+          this.corresLoaded = true
+          redraw()
         })
     }
   }
@@ -236,6 +246,7 @@ export default class HomeCtrl {
 
         this.redrawIfNotScrolling()
       })
+      .catch(noop)
   }, 1000)
 }
 

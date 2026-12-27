@@ -1385,5 +1385,6 @@ export default {
   "shareGameUrl": "Поділитись посиланням на гру",
   "playOnline": "Грати онлайн",
   "playOffline": "Грати офлайн",
-  "bgThemeSyncWithSystem": "Синхронізація з системою"
+  "bgThemeSyncWithSystem": "Синхронізація з системою",
+  "solvePuzzle": "Розв’яжіть задачу"
 }

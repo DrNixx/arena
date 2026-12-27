@@ -1229,5 +1229,6 @@ export default {
   "shareGameUrl": "ゲーム URLを共有",
   "playOnline": "オンライン対戦",
   "playOffline": "オフライン対戦",
-  "bgThemeSyncWithSystem": "システムと同期"
+  "bgThemeSyncWithSystem": "システムと同期",
+  "solvePuzzle": "パズルを解く"
 }
